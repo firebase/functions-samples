@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "es2024",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "jsx": "react-jsx",
+    "jsxImportSource": "hono/jsx",
+    "outDir": "lib",
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "index.tsx"
+  ]
+}
