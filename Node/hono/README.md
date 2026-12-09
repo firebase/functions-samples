@@ -19,7 +19,7 @@ firebase use --add
 firebase deploy --only functions
 ```
 
-Open the deployed function URL to list up to 20 dinosaurs, or filter with a query parameter:
+Open the deployed function URL to list up to 20 dinosaurs, filter with a query parameter (`/?diet=carnivore`), or open a detail page (`/t-rex`):
 
 ```text
 https://<region>-<project-id>.cloudfunctions.net/dinosaurs?diet=carnivore

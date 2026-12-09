@@ -46,15 +46,35 @@ app.get("/", async (c) => {
         </form>
         <ul>
           {snapshot.results.map((doc) => {
+            const id = doc.id;
             const name = String(doc.get("name") ?? "");
             const docDiet = String(doc.get("diet") ?? "");
             return (
               <li>
-                {name} ({docDiet})
+                {id ? <a href={`/${encodeURIComponent(id)}`}>{name}</a> : name} ({docDiet})
               </li>
             );
           })}
         </ul>
+      </body>
+    </html>
+  );
+});
+
+app.get("/:id", async (c) => {
+  const doc = await db.collection("dinosaurs").doc(c.req.param("id")).get();
+  if (!doc.exists) {
+    return c.notFound();
+  }
+
+  const name = String(doc.get("name") ?? "");
+  const diet = String(doc.get("diet") ?? "");
+  return c.html(
+    <html>
+      <body>
+        <h1>{name}</h1>
+        <p>Diet: {diet}</p>
+        <a href="/">Back to all dinosaurs</a>
       </body>
     </html>
   );
