@@ -51,12 +51,7 @@ app.get("/", async (c) => {
           {snapshot.results.map((doc) => {
             const id = doc.id;
             const name = String(doc.get("name") ?? "");
-            const diet = String(doc.get("diet") ?? "");
-            return (
-              <li>
-                {id ? <a href={`/${encodeURIComponent(id)}`}>{name}</a> : name} ({diet})
-              </li>
-            );
+            return <li>{id ? <a href={`/${encodeURIComponent(id)}`}>{name}</a> : name}</li>;
           })}
         </ul>
       </body>
@@ -71,12 +66,12 @@ app.get("/:id", async (c) => {
   }
 
   const name = String(doc.get("name") ?? "");
-  const diet = String(doc.get("diet") ?? "");
+  const description = String(doc.get("description") ?? "");
   return c.html(
     <html>
       <body>
         <h1>{name}</h1>
-        <p>Diet: {diet}</p>
+        <p>{description}</p>
         <a href="/">Back to all dinosaurs</a>
       </body>
     </html>
