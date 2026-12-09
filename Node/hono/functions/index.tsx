@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { constant, field } from "@google-cloud/firestore/pipelines";
+import { documentMatches, score } from "@google-cloud/firestore/pipelines";
 import { getRequestListener } from "@hono/node-server";
 import { initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
@@ -26,13 +26,16 @@ const db = getFirestore();
 const app = new Hono();
 
 app.get("/", async (c) => {
-  const diet = c.req.query("diet");
-
-  let query = db.pipeline().collection("dinosaurs");
-  if (diet) {
-    query = query.where(field("diet").equal(constant(diet)));
-  }
-  const snapshot = await query.limit(20).execute();
+  const q = c.req.query("q")?.trim();
+  const base = db.pipeline().collection("dinosaurs");
+  const query = q
+    ? base.search({
+        query: documentMatches(q),
+        sort: score().descending(),
+        limit: 20,
+      })
+    : base.limit(20);
+  const snapshot = await query.execute();
 
   return c.html(
     <html>
@@ -40,18 +43,18 @@ app.get("/", async (c) => {
         <h1>Dinosaurs</h1>
         <form method="get">
           <label>
-            Diet <input name="diet" value={diet} />
+            Search <input name="q" value={q} />
           </label>
-          <button type="submit">Filter</button>
+          <button type="submit">Search</button>
         </form>
         <ul>
           {snapshot.results.map((doc) => {
             const id = doc.id;
             const name = String(doc.get("name") ?? "");
-            const docDiet = String(doc.get("diet") ?? "");
+            const diet = String(doc.get("diet") ?? "");
             return (
               <li>
-                {id ? <a href={`/${encodeURIComponent(id)}`}>{name}</a> : name} ({docDiet})
+                {id ? <a href={`/${encodeURIComponent(id)}`}>{name}</a> : name} ({diet})
               </li>
             );
           })}
