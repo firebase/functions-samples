@@ -65,7 +65,7 @@ This quickstart demonstrates using **Cloud Functions** with an HTTPS trigger tha
 ### Cloud Storage trigger quickstart: Thumbnail generator
 
 - [Node 2nd gen](/Node/quickstarts/thumbnails/)
-- [Python](/Python/quickstarts/thumbnails/)
+- [Python](/Python/thumbnails/)
 - [Node 1st gen](/Node-1st-gen/quickstarts/thumbnails/)
 
 This quickstart sample demonstrates using **Cloud Functions** triggered by **Firebase Storage events**. The function generates a thumbnail of uploaded images.
@@ -96,7 +96,7 @@ This quickstart sample demonstrates using **Cloud Functions** triggered by **Pub
 ### Test Lab trigger quickstart: Log when a matrix completes
 
 - [Node 2nd gen](/Node/quickstarts/testlab-matrix-completed/)
-- [Python](/Python/quickstarts/testlab-matrix-completed)
+- [Python (send matrix results to Slack)](/Python/testlab-to-slack/)
 
 ### Firebase Alerts trigger quickstart: Send crash reports to Discord
 
