@@ -13,16 +13,16 @@ importers:
         version: 9.4.1
       '@hono/node-server':
         specifier: ^2.1.11
-        version: 2.1.11(hono@4.13.23)
+        version: 2.1.11(hono@5.0.0)
       firebase-admin:
-        specifier: ^14.5.1
-        version: 14.5.1
+        specifier: ^14.6.0
+        version: 14.6.0
       firebase-functions:
         specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.5.1)
+        version: 7.4.0(firebase-admin@14.6.0)
       hono:
-        specifier: ^4.13.23
-        version: 4.13.23
+        specifier: ^5.0.0
+        version: 5.0.0
     devDependencies:
       typescript:
         specifier: ^7.0.2
@@ -486,8 +486,8 @@ packages:
     resolution: {integrity: sha512-S8KoZgRZN+a5rNwqTxlZZePjT/4cnm0ROV70LedRHZ0p8u9fRID0hJUZQpkKLzro8LfmC8sx23bY6tVNxv8pQA==}
     engines: {node: '>= 18.0.0'}
 
-  firebase-admin@14.5.1:
-    resolution: {integrity: sha512-3NSWRREeFCET2tyiOd0ENvRFdagi9voBRGCiNbGSIRbwuMJh2Eh/dcmItNWd82rcqd+fyW5/77/oZOZxC27/sA==}
+  firebase-admin@14.6.0:
+    resolution: {integrity: sha512-ebV0K7ElEqfFzFylxLKOmWSW+a6uf/pw2nFApMn0rBt3UepC2sQ+HK+WDkkHk78kW8p2gdTa8DtEWSNgHMGebQ==}
     engines: {node: '>=22'}
 
   firebase-functions@7.4.0:
@@ -573,9 +573,9 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
-  hono@4.13.23:
-    resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
-    engines: {node: '>=16.9.0'}
+  hono@5.0.0:
+    resolution: {integrity: sha512-+EP4+PFiq78pifh+iQKBQFkavoP37i+ZAPaV1cVdU+fpBRe25Sp1M2pwZb01Ixt5d3GL5Hndtv9V9pGHgw7hxw==}
+    engines: {node: '>=22.12.0'}
 
   html-entities@2.6.0:
     resolution: {integrity: sha512-kig+rMn/QOVRvr7c86gQ8lWXq+Hkv6CbAH1hLu+RG338StTpE8Z0b44SDVaqVu7HGKf27frdmUYEs9hTUX/cLQ==}
@@ -1043,9 +1043,9 @@ snapshots:
       protobufjs: 7.6.6
       yargs: 17.7.3
 
-  '@hono/node-server@2.1.11(hono@4.13.23)':
+  '@hono/node-server@2.1.11(hono@5.0.0)':
     dependencies:
-      hono: 4.13.23
+      hono: 5.0.0
 
   '@js-sdsl/ordered-map@4.4.2': {}
 
@@ -1394,7 +1394,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  firebase-admin@14.5.1:
+  firebase-admin@14.6.0:
     dependencies:
       '@fastify/busboy': 3.2.7
       '@firebase/database-compat': 2.1.8
@@ -1411,13 +1411,13 @@ snapshots:
       - '@firebase/app-compat'
       - supports-color
 
-  firebase-functions@7.4.0(firebase-admin@14.5.1):
+  firebase-functions@7.4.0(firebase-admin@14.6.0):
     dependencies:
       '@types/cors': 2.8.19
       '@types/express': 5.0.6
       cors: 2.8.6
       express: 5.3.0
-      firebase-admin: 14.5.1
+      firebase-admin: 14.6.0
       protobufjs: 7.6.6
     transitivePeerDependencies:
       - supports-color
@@ -1516,7 +1516,7 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono@4.13.23: {}
+  hono@5.0.0: {}
 
   html-entities@2.6.0:
     optional: true
