@@ -31,10 +31,8 @@ firebase use --add
 firebase deploy --only functions
 ```
 
-Open the deployed `run.app` function URL printed by `firebase deploy` to list up to 20 dinosaurs, search with a query parameter (`/?q=carnivore`), or open a detail page (`/t-rex`):
+Open the deployed `run.app` function URL printed by `firebase deploy`:
 
 ```text
-https://dinosaurs-<random-hash>-<region>.a.run.app?q=carnivore
+https://dinosaurs-<random-hash>-<region>.a.run.app
 ```
-
-> Root-relative links assume an origin-root URL (the deployed `run.app` URL or a Firebase Hosting `/**` rewrite); they drop the function path prefix on `cloudfunctions.net/dinosaurs` and in the Functions Emulator.
