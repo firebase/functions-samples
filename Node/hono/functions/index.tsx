@@ -60,7 +60,11 @@ app.get("/", async (c) => {
 });
 
 app.get("/:id", async (c) => {
-  const doc = await db.collection("dinosaurs").doc(c.req.param("id")).get();
+  const id = c.req.param("id");
+  if (id.includes("/") || id === "." || id === "..") {
+    return c.notFound();
+  }
+  const doc = await db.collection("dinosaurs").doc(id).get();
   if (!doc.exists) {
     return c.notFound();
   }
