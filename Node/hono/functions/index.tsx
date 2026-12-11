@@ -1,0 +1,85 @@
+/**
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+import { documentMatches, score } from "@google-cloud/firestore/pipelines";
+import { getRequestListener } from "@hono/node-server";
+import { initializeApp } from "firebase-admin/app";
+import { getFirestore } from "firebase-admin/firestore";
+import { onRequest } from "firebase-functions/https";
+import { Hono } from "hono";
+
+initializeApp();
+const db = getFirestore();
+const app = new Hono();
+
+app.get("/", async (c) => {
+  const q = c.req.query("q")?.trim();
+  const base = db.pipeline().collection("dinosaurs");
+  const query = q
+    ? base.search({
+        query: documentMatches(q),
+        sort: score().descending(),
+        limit: 20,
+      })
+    : base.limit(20);
+  const snapshot = await query.execute();
+
+  return c.html(
+    <html>
+      <body>
+        <h1>Dinosaurs</h1>
+        <form method="get">
+          <label>
+            Search <input name="q" value={q} />
+          </label>
+          <button type="submit">Search</button>
+        </form>
+        <ul>
+          {snapshot.results.map((doc) => {
+            const id = doc.id;
+            const name = String(doc.get("name") ?? "");
+            return <li>{id ? <a href={`/${encodeURIComponent(id)}`}>{name}</a> : name}</li>;
+          })}
+        </ul>
+      </body>
+    </html>
+  );
+});
+
+app.get("/:id", async (c) => {
+  const id = c.req.param("id");
+  if (id.includes("/") || id === "." || id === "..") {
+    return c.notFound();
+  }
+  const doc = await db.collection("dinosaurs").doc(id).get();
+  if (!doc.exists) {
+    return c.notFound();
+  }
+
+  const name = String(doc.get("name") ?? "");
+  const description = String(doc.get("description") ?? "");
+  return c.html(
+    <html>
+      <body>
+        <h1>{name}</h1>
+        <p>{description}</p>
+        <a href="/">Back to all dinosaurs</a>
+      </body>
+    </html>
+  );
+});
+
+export const dinosaurs = onRequest(getRequestListener(app.fetch));
