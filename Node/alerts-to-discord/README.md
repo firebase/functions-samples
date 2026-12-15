@@ -27,5 +27,5 @@ $ firebase deploy
 
 ## License
 
-© Google, 2022. Licensed under an [Apache-2](../../../LICENSE) license.
+© Google, 2022. Licensed under an [Apache-2](../../LICENSE) license.
 

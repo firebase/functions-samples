@@ -87,7 +87,7 @@ curl -X PUT -d '{"format": "MMMM d yyyy, h:mm:ss a"}' <function-url>
 
 ## Contributing
 
-We'd love that you contribute to the project. Before doing so please read our [Contributor guide](../../CONTRIBUTING.md).
+We'd love that you contribute to the project. Before doing so please read our [Contributor guide](../../../CONTRIBUTING.md).
 
 
 ## License

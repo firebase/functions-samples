@@ -80,8 +80,8 @@ You should see your text value displayed in the console and uppercase.
 ## Contributing
 
 We'd love that you contribute to the project. Before doing so please read our
-[Contributor guide](../../CONTRIBUTING.md).
+[Contributor guide](../../../CONTRIBUTING.md).
 
 ## License
 
-© Google, 2016. Licensed under an [Apache-2](../../LICENSE) license.
+© Google, 2016. Licensed under an [Apache-2](../../../LICENSE) license.
