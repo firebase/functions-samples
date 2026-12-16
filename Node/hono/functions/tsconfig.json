@@ -10,6 +10,8 @@
     "skipLibCheck": true
   },
   "include": [
-    "index.tsx"
+    "index.ts",
+    "app.tsx",
+    "purge.ts"
   ]
 }
