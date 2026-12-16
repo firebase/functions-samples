@@ -4,5 +4,17 @@
     "predeploy": [
       "pnpm --prefix \"$RESOURCE_DIR\" run compile"
     ]
+  },
+  "hosting": {
+    "public": "public",
+    "rewrites": [
+      {
+        "source": "**",
+        "function": {
+          "functionId": "dinosaurs",
+          "pinTag": true
+        }
+      }
+    ]
   }
 }

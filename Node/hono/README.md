@@ -1,11 +1,16 @@
 # Hono JSX with Firestore Enterprise Pipelines (2nd Gen)
 
-Serves a [Hono](https://hono.dev/) JSX app from a 2nd-gen HTTPS Cloud Function (`dinosaurs`) using Firestore Enterprise [full-text search](https://firebase.google.com/docs/firestore/enterprise/text-search) over a `dinosaurs` collection.
+Serves a [Hono](https://hono.dev/) JSX app through [Firebase Hosting](https://firebase.google.com/docs/hosting) from a 2nd-gen HTTPS Cloud Function (`dinosaurs`) using Firestore Enterprise [full-text search](https://firebase.google.com/docs/firestore/enterprise/text-search) over a `dinosaurs` collection.
+
+- `functions/app.tsx` is the Hono app: a shared layout, the list and detail pages, and the 404 and error pages.
+- `functions/index.ts` exports the app as the `dinosaurs` function.
+- `firebase.json` rewrites every Hosting request that doesn't match a file in `public/` to the function. `pinTag` deploys the function with each Hosting release, so rollbacks and preview channels use the matching function version.
+- `public/` holds static files (`favicon.svg`, `robots.txt`) that Hosting serves without invoking the function. Don't add an `index.html` there: Hosting serves static files before rewrites, so it would replace the function's home page.
 
 ## Prerequisites
 
 - A Firebase project on the [Blaze plan](https://firebase.google.com/pricing).
-- A Firestore Enterprise database in Native mode with a `dinosaurs` collection containing documents such as `{ "name": "T-Rex", "description": "Massive Cretaceous carnivore with powerful jaws and tiny arms." }`. If you use a named database instead of `(default)`, pass its ID to `getFirestore("your-db-id")` in `functions/index.tsx`.
+- A Firestore Enterprise database in Native mode with a `dinosaurs` collection containing documents such as `{ "name": "T-Rex", "description": "Massive Cretaceous carnivore with powerful jaws and tiny arms." }`. If you use a named database instead of `(default)`, pass its ID to `getFirestore("your-db-id")` in `functions/app.tsx`.
 - A single text index covering `name` and `description` (replace `(default)` if using a named database):
 
   ```bash
@@ -28,11 +33,21 @@ pnpm install
 pnpm run compile
 cd ..
 firebase use --add
-firebase deploy --only functions
+firebase deploy --only functions,hosting
 ```
 
-Open the deployed `run.app` function URL printed by `firebase deploy`:
+Open your site's Hosting URL, printed by `firebase deploy`:
 
 ```text
-https://dinosaurs-<random-hash>-<region>.a.run.app
+https://<project-id>.web.app
 ```
+
+## Run locally
+
+After compiling, start the Functions and Hosting emulators:
+
+```bash
+firebase emulators:start --only functions,hosting
+```
+
+Then open the Hosting emulator URL (`http://127.0.0.1:5000` by default). The [Firestore emulator doesn't support the `search(...)` stage](https://cloud.google.com/firestore/native/docs/emulator), so this command leaves Firestore unemulated: the function reads and searches your real database, using your Firebase CLI login or Application Default Credentials.
