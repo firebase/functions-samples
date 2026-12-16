@@ -58,18 +58,15 @@ exports.accountcleanup = onSchedule("every day 00:00", async (event) => {
 async function deleteInactiveUser(userToDelete) {
   try {
     await getAuth().deleteUser(userToDelete.uid);
-    logger.log(
-        "Deleted user account",
-        userToDelete.uid,
-        "because of inactivity",
-    );
+    logger.log("User account deleted", {
+      user: userToDelete.uid,
+      reason: "inactivity",
+    });
   } catch (error) {
-    logger.error(
-        "Deletion of inactive user account",
-        userToDelete.uid,
-        "failed:",
-        error,
-    );
+    logger.error("Failed to delete user account", error, {
+      user: userToDelete.uid,
+      reason: "inactivity",
+    });
   }
 }
 // [END deleteInactiveUser]
