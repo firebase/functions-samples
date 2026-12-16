@@ -18,7 +18,7 @@ import {
   onInAppFeedbackPublished} from "firebase-functions/alerts/appDistribution";
 import {defineInt, defineSecret, defineString} from "firebase-functions/params";
 import {URL, URLSearchParams} from "node:url";
-import logger from "firebase-functions/logger";
+import * as logger from "firebase-functions/logger";
 import {FormData} from "formdata-polyfill/esm.min.js";
 
 // The keys are either defined in .env or they are created
