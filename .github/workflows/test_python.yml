@@ -80,7 +80,8 @@ jobs:
           while IFS= read -r req; do
             dir="$(dirname "$req")"
             echo "::group::Type check $dir"
-            uv run --frozen --group dev --with-requirements "$req" \
-              ty check --python-version "$PYTHON_VERSION" --extra-search-path "$dir" "$dir"
+            uv venv --clear --quiet --python "$PYTHON_VERSION" "$RUNNER_TEMP/sample-venv"
+            uv pip install --quiet --python "$RUNNER_TEMP/sample-venv/bin/python" -r "$req"
+            uv run --no-sync ty check --python "$RUNNER_TEMP/sample-venv" --extra-search-path "$dir" "$dir"
             echo "::endgroup::"
           done < <(find . -mindepth 2 -name requirements.txt -not -path '*/.venv/*' -not -path '*/venv/*' | sort)
