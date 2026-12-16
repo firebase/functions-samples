@@ -19,31 +19,25 @@ import { initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
 import { Hono } from "hono";
+import { HTTPException } from "hono/http-exception";
 import { jsxRenderer } from "hono/jsx-renderer";
-
-// Lets each page pass a <title> to the layout through c.render().
-declare module "hono" {
-  interface ContextRenderer {
-    (content: string | Promise<string>, props: { title: string }): Response | Promise<Response>;
-  }
-}
 
 initializeApp();
 const db = getFirestore();
 const app = new Hono();
 
+// Pages set their own <title>, which Hono JSX hoists into <head>.
 app.use(
-  jsxRenderer(({ children, title }) => (
+  jsxRenderer(({ children }) => (
     <html lang="en">
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        <title>{title}</title>
       </head>
       <body>{children}</body>
     </html>
-  ))
+  )),
 );
 
 app.get("/", async (c) => {
@@ -60,6 +54,7 @@ app.get("/", async (c) => {
 
   return c.render(
     <>
+      <title>Dinosaurs</title>
       <h1>Dinosaurs</h1>
       <form method="get">
         <label>
@@ -75,7 +70,6 @@ app.get("/", async (c) => {
         })}
       </ul>
     </>,
-    { title: "Dinosaurs" }
   );
 });
 
@@ -93,11 +87,11 @@ app.get("/:id", async (c) => {
   const description = String(doc.get("description") ?? "");
   return c.render(
     <>
+      <title>{name}</title>
       <h1>{name}</h1>
       <p>{description}</p>
       <a href="/">Back to all dinosaurs</a>
     </>,
-    { title: name }
   );
 });
 
@@ -105,22 +99,26 @@ app.notFound((c) => {
   c.status(404);
   return c.render(
     <>
+      <title>Not found</title>
       <h1>Not found</h1>
       <a href="/">Back to all dinosaurs</a>
     </>,
-    { title: "Not found" }
   );
 });
 
 app.onError((err, c) => {
+  // Keep the status and headers of errors that Hono and its middleware throw.
+  if (err instanceof HTTPException) {
+    return err.getResponse();
+  }
   logger.error(err);
   c.status(500);
   return c.render(
     <>
+      <title>Something went wrong</title>
       <h1>Something went wrong</h1>
       <a href="/">Back to all dinosaurs</a>
     </>,
-    { title: "Something went wrong" }
   );
 });
 
