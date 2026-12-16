@@ -32,11 +32,11 @@ import 'package:intl/intl.dart';
 ///
 /// Example format: "MMMM d yyyy, h:mm:ss a".
 /// Example request using URL query parameters:
-///   https://date-<random-hash>.<region>.run.app?format=MMMM%20d%20yyyy%2C%20h%3Amm%3Ass%20a
+///   `https://date-<random-hash>.<region>.run.app?format=MMMM%20d%20yyyy%2C%20h%3Amm%3Ass%20a`
 /// Example request using request body with cURL:
 ///   curl -H 'Content-Type: application/json' /
 ///        -d '{"format": "MMMM d yyyy, h:mm:ss a"}' /
-///        https://date-<random-hash>.<region>.run.app
+///        `https://date-<random-hash>.<region>.run.app`
 // [START dartHttpTrigger]
 void main() {
   runFunctions((firebase) {

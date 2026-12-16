@@ -14,4 +14,5 @@ dependencies:
     path: ../packages/shared
 
 dev_dependencies:
+  build_runner: ^2.13.1
   lints: ^6.1.0
