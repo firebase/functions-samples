@@ -12,6 +12,11 @@ service-account-credentials.json
 **/package-lock.json
 # keep the root package-lock so that tools are consistent
 !/package-lock.json
+**/pnpm-lock.yaml
+# keep root and workspace lockfiles outside individual function upload dirs
+!/pnpm-lock.yaml
+!/Node/pnpm-lock.yaml
+!/Node-1st-gen/pnpm-lock.yaml
 **/ui-debug.log
 **/database-debug.log
 **/firebase-debug.log
