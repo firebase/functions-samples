@@ -1,8 +1,5 @@
 {
   "functions": {
-    "codebase": "pubsub-helloworld",
-    "predeploy": [
-      "npm --prefix \"$RESOURCE_DIR\" run lint"
-    ]
+    "codebase": "pubsub-helloworld"
   }
 }

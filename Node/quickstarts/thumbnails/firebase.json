@@ -1,8 +1,5 @@
 {
   "functions": {
-    "codebase": "thumbnails",
-    "predeploy": [
-      "npm --prefix \"$RESOURCE_DIR\" run lint"
-    ]
+    "codebase": "thumbnails"
   }
 }

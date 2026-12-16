@@ -1,7 +1,6 @@
 {
   "name": "test-functions",
   "scripts": {
-    "lint": "eslint .",
     "build": "tsc",
     "serve": "npm run build && firebase emulators:start --only functions",
     "shell": "npm run build && firebase functions:shell",
@@ -22,11 +21,6 @@
   "devDependencies": {
     "@jest/globals": "^30.5.2",
     "@types/jest": "^30.0.0",
-    "@typescript-eslint/eslint-plugin": "^8.71.0",
-    "@typescript-eslint/parser": "^8.71.0",
-    "eslint": "^8.57.1",
-    "eslint-config-google": "^0.14.0",
-    "eslint-plugin-import": "^2.32.0",
     "firebase-functions-test": "^3.5.0",
     "jest": "^30.5.2",
     "ts-jest": "^29.4.14",

@@ -37,7 +37,7 @@ exports.sendWelcomeEmailToTenant = onUserCreated(
   },
   async (event) => {
     // [END sendWelcomeEmailToTenantTrigger]
-    const { uid, email, displayName } = event.data;
+    const { email, displayName } = event.data;
     // Customize the email for this tenant
     await sendWelcomeEmail(email, displayName, event.tenantId);
   },

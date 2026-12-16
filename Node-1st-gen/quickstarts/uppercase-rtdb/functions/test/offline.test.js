@@ -3,7 +3,6 @@
 jest.mock("jose", () => ({}));
 jest.mock("jwks-rsa", () => ({}));
 
-const {logger} = require("firebase-functions");
 const test = require('firebase-functions-test')();
 const admin = require('firebase-admin');
 

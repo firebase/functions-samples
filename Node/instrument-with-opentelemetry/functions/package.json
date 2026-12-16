@@ -2,7 +2,6 @@
   "name": "functions",
   "description": "Cloud Functions for Firebase",
   "scripts": {
-    "lint": "eslint .",
     "serve": "firebase emulators:start --only functions",
     "shell": "firebase functions:shell",
     "start": "npm run shell",
@@ -25,9 +24,5 @@
     "firebase-functions": "^7.4.0",
     "opentelemetry-instrumentation-express": "^0.41.0"
   },
-  "private": true,
-  "devDependencies": {
-    "eslint": "^8.57.1",
-    "eslint-config-google": "^0.14.0"
-  }
+  "private": true
 }

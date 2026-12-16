@@ -21,6 +21,7 @@ on:
       - '.npmrc'
       - 'package.json'
       - 'pnpm-lock.yaml'
+      - '.oxlintrc.json'
       - 'tsconfig.template.json'
       - '.github/workflows/test_node_1st_gen.yml'
   push:
@@ -31,6 +32,7 @@ on:
       - '.npmrc'
       - 'package.json'
       - 'pnpm-lock.yaml'
+      - '.oxlintrc.json'
       - 'tsconfig.template.json'
       - '.github/workflows/test_node_1st_gen.yml'
 

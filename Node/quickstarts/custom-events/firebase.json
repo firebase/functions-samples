@@ -1,8 +1,5 @@
 {
   "functions": {
-    "codebase": "custom-events",
-    "predeploy": [
-      "npm --prefix \"$RESOURCE_DIR\" run lint"
-    ]
+    "codebase": "custom-events"
   }
 }

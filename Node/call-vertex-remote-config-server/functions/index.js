@@ -29,9 +29,6 @@ requiresRole("roles/cloudconfig.viewer");
 requiresAPI("aiplatform.googleapis.com", "Needed to query Vertex AI Gemini models");
 requiresAPI("firebaseremoteconfig.googleapis.com", "Needed to fetch server-side Remote Config templates");
 
-// Allow all origins. Set origin to restrict domain access.
-const cors = require("cors")({ origin: true });
-
 // Set and check environment variables.
 const project = process.env.GCLOUD_PROJECT;
 

@@ -1,9 +1,6 @@
 {
   "functions": {
-    "codebase": "callable-functions",
-    "predeploy": [
-      "npm --prefix \"$RESOURCE_DIR\" run lint"
-    ]
+    "codebase": "callable-functions"
   },
   "hosting": {
     "public": "website"

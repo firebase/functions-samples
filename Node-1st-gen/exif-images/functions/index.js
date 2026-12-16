@@ -82,7 +82,7 @@ function imageMagickOutputToObject(output) {
     }
     if (currentIdent < previousLineIndent) {
       lines[index - 1] = lines[index - 1].substring(0, lines[index - 1].length - 1);
-      lines[index] = new Array(1 + (previousLineIndent - currentIdent) / 2).join('}') + ',' + lines[index];
+      lines[index] = '}'.repeat((previousLineIndent - currentIdent) / 2) + ',' + lines[index];
     }
     previousLineIndent = currentIdent;
   });
