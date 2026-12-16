@@ -46,7 +46,7 @@ void main() {
       final bucket = firebase.adminApp.storage().bucket(bucketName);
 
       // Return early if the image has been resized before
-      final cachedFileName = 'image-optimizer-cache/${width}w-${imageFileName}';
+      final cachedFileName = 'image-optimizer-cache/${width}w-$imageFileName';
       try {
         await bucket.storage.objectMetadata(bucketName, cachedFileName);
         final downloadUrl = await firebase.adminApp.storage().getDownloadURL(
@@ -56,7 +56,7 @@ void main() {
         logger.log('Cache hit. Using existing resized image.');
         return Response.movedPermanently(downloadUrl);
       } on NotFoundException {
-        logger.log('Cache miss. Resizing image to width ${width}');
+        logger.log('Cache miss. Resizing image to width $width');
       }
 
       // Download original image
@@ -68,7 +68,7 @@ void main() {
         );
       } on NotFoundException {
         throw InvalidArgumentError(
-          'Image ${imageFileName} does not exist in bucket ${bucketName}.',
+          'Image $imageFileName does not exist in bucket $bucketName.',
         );
       }
 
@@ -81,17 +81,18 @@ void main() {
       }
 
       // Resize if needed
-      var encodedBytes;
+      List<int> encodedBytes;
       if (originalImage.width >= width) {
         final resizedImage = copyResize(
           originalImage,
           width: width,
           maintainAspect: true,
         );
-        encodedBytes = encodeNamedImage(imageFileName, resizedImage);
-        if (encodedBytes == null) {
+        final resizedBytes = encodeNamedImage(imageFileName, resizedImage);
+        if (resizedBytes == null) {
           throw InternalError('Failed to encode resized image.');
         }
+        encodedBytes = resizedBytes;
       } else {
         logger.info(
           'Image is already smaller than the requested width. No need to resize.',
