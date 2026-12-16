@@ -28,9 +28,9 @@ def get_inspirational_quote(req: https_fn.Request) -> https_fn.Response:
     today = datetime.date.today()
     quote_of_the_month_ref = (
         firestore_client.collection("quotes")
-        .doc(str(today.year))
+        .document(str(today.year))
         .collection("months")
-        .doc(str(today.month))
+        .document(str(today.month))
     )
 
     default_quote = "Python has been an important part of Google since the beginning, and remains so as the system grows and evolves."
@@ -57,7 +57,7 @@ def get_inspirational_quote(req: https_fn.Request) -> https_fn.Response:
                 date_requested=today.strftime("%Y-%m-%d"),
             )
             quote = default_quote
-    except:
+    except Exception:
         e = sys.exc_info()[0]
         # [START logError]
         # Attach an error object as the second argument
@@ -74,11 +74,13 @@ def get_inspirational_quote(req: https_fn.Request) -> https_fn.Response:
 # [START customLogWrite]
 @crashlytics_fn.on_regression_alert_published()
 def app_has_regression(alert: crashlytics_fn.CrashlyticsRegressionAlertEvent) -> None:
-    logger.write(
-        severity="EMERGENCY",
-        message="Regression in production app",
-        issue=alert.data.payload.issue,
-        last_occurred=alert.data.payload.resolve_time,
-    )
+    # LogEntry is typed without extra structured-log keys in firebase-functions.
+    entry: dict[str, object] = {
+        "severity": logger.LogSeverity.EMERGENCY,
+        "message": "Regression in production app",
+        "issue": alert.data.payload.issue,
+        "last_occurred": alert.data.payload.resolve_time,
+    }
+    logger.write(entry)  # ty: ignore[invalid-argument-type]
     print(alert)
 # [END customLogWrite]

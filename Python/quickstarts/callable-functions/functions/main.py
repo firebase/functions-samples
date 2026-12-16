@@ -17,7 +17,7 @@ from typing import Any
 
 # [START v2imports]
 # Dependencies for callable functions.
-from firebase_functions import https_fn, options
+from firebase_functions import https_fn
 
 # Dependencies for writing to Realtime Database.
 from firebase_admin import db, initialize_app
@@ -119,7 +119,7 @@ def addmessage(req: https_fn.CallableRequest) -> Any:
         # Saving the new message to the Realtime Database.
         sanitized_message = sanitize_text(text)  # Sanitize message.
         db.reference("/messages").push(
-            {  # type: ignore
+            {
                 "text": sanitized_message,
                 "author": {"uid": uid, "name": name, "picture": picture, "email": email},
             }

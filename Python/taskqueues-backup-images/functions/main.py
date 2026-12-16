@@ -86,7 +86,7 @@ def backupapod(req: tasks_fn.CallableRequest) -> str:
     pic_blob = bucket.blob(f"apod/{date}{ext}")
     try:
         pic_blob.upload_from_string(pic_resp.content, content_type=pic_type)
-    except:
+    except Exception:
         raise https_fn.HttpsError(
             code=https_fn.FunctionsErrorCode.INTERNAL, message="Uh-oh. Something broke."
         )
