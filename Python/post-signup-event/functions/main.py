@@ -13,15 +13,11 @@
 # limitations under the License.
 
 from datetime import datetime, timedelta
-import json
 
-from firebase_admin import auth, firestore, initialize_app
-from firebase_functions import https_fn, identity_fn, tasks_fn, options, params
+from firebase_admin import auth, firestore, functions, initialize_app
+from firebase_functions import https_fn, identity_fn, tasks_fn
 
-import google.auth
-import google.auth.transport.requests
 import google.cloud.firestore
-import google.cloud.tasks_v2
 import google.oauth2.credentials
 import googleapiclient.discovery
 
@@ -48,51 +44,39 @@ def savegoogletoken(
         doc_ref = firestore_client.collection("user_info").document(event.data.uid)
         doc_ref.set({"calendar_access_token": event.credential.access_token}, merge=True)
 
-        tasks_client = google.cloud.tasks_v2.CloudTasksClient()
-        task_queue = tasks_client.queue_path(
-            params.PROJECT_ID.value, options.SupportedRegion.US_CENTRAL1.value, "scheduleonboarding"
-        )
-        target_uri = get_function_url("scheduleonboarding")
-        calendar_task = google.cloud.tasks_v2.Task(
-            http_request={
-                "http_method": google.cloud.tasks_v2.HttpMethod.POST,
-                "url": target_uri,
-                "headers": {"Content-type": "application/json"},
-                "body": json.dumps({"data": {"uid": event.data.uid}}).encode(),
-            },
-            schedule_time=datetime.now() + timedelta(minutes=1),
-        )
-        tasks_client.create_task(parent=task_queue, task=calendar_task)
+        task_queue = functions.task_queue("scheduleonboarding")
+        task_options = functions.TaskOptions(schedule_delay_seconds=60)
+        task_queue.enqueue({"data": {"uid": event.data.uid}}, task_options)
 # [END savegoogletoken]
 
 
 # [START scheduleonboarding]
 @tasks_fn.on_task_dispatched()
-def scheduleonboarding(request: tasks_fn.CallableRequest) -> https_fn.Response:
+def scheduleonboarding(request: tasks_fn.CallableRequest) -> str:
     """Add an onboarding event to a user's Google Calendar.
 
     Retrieves and deletes the access token that was saved to Cloud Firestore.
     """
 
     if "uid" not in request.data:
-        return https_fn.Response(
-            status=https_fn.FunctionsErrorCode.INVALID_ARGUMENT, response="No user specified."
+        raise https_fn.HttpsError(
+            code=https_fn.FunctionsErrorCode.INVALID_ARGUMENT, message="No user specified."
         )
     uid = request.data["uid"]
 
     user_record: auth.UserRecord = auth.get_user(uid)
     if user_record.email is None:
-        return https_fn.Response(
-            status=https_fn.FunctionsErrorCode.INVALID_ARGUMENT,
-            response="No email address on record.",
+        raise https_fn.HttpsError(
+            code=https_fn.FunctionsErrorCode.INVALID_ARGUMENT,
+            message="No email address on record.",
         )
 
     firestore_client: google.cloud.firestore.Client = firestore.client()
     user_info = firestore_client.collection("user_info").document(uid).get().to_dict()
     if not isinstance(user_info, dict) or "calendar_access_token" not in user_info:
-        return https_fn.Response(
-            status=https_fn.FunctionsErrorCode.PERMISSION_DENIED,
-            response="No Google OAuth token found.",
+        raise https_fn.HttpsError(
+            code=https_fn.FunctionsErrorCode.PERMISSION_DENIED,
+            message="No Google OAuth token found.",
         )
     calendar_access_token = user_info["calendar_access_token"]
     firestore_client.collection("user_info").document(uid).update(
@@ -120,29 +104,5 @@ def scheduleonboarding(request: tasks_fn.CallableRequest) -> https_fn.Response:
     }
     calendar_client.events().insert(calendarId="primary", body=calendar_event).execute()
 
-    return https_fn.Response("Success")
+    return "Success"
 # [END scheduleonboarding]
-
-
-def get_function_url(name: str, location: str = options.SupportedRegion.US_CENTRAL1.value) -> str:
-    """Get the URL of a given v2 cloud function.
-
-    Params:
-        name: the function's name
-        location: the function's location
-
-    Returns:
-        The URL of the function
-    """
-    credentials, project_id = google.auth.default(
-        scopes=["https://www.googleapis.com/auth/cloud-platform"]
-    )
-    authed_session = google.auth.transport.requests.AuthorizedSession(credentials)
-    url = (
-        "https://cloudfunctions.googleapis.com/v2beta/"
-        + f"projects/{project_id}/locations/{location}/functions/{name}"
-    )
-    response = authed_session.get(url)
-    data = response.json()
-    function_url = data["serviceConfig"]["uri"]
-    return function_url
