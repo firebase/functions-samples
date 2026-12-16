@@ -5,9 +5,17 @@
     "correctness": "error"
   },
   "rules": {
-    "no-unused-vars": ["error", { "args": "none" }]
+    "no-restricted-globals": ["error", "name", "length"],
+    "no-unused-vars": ["error", { "args": "none" }],
+    "prefer-arrow-callback": "error"
   },
   "overrides": [
+    {
+      "files": ["**/public/**/*.js"],
+      "rules": {
+        "prefer-arrow-callback": "off"
+      }
+    },
     {
       "files": ["Node-1st-gen/**/public/**/*.js"],
       "rules": {
