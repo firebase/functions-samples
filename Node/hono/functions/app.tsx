@@ -27,8 +27,9 @@ const db = getFirestore();
 const app = new Hono();
 
 // Lets browsers reuse a page for 10 seconds and Firebase Hosting's CDN serve it
-// for 30 without running the function. Deploying Hosting clears the CDN cache.
-const pageCacheControl = "public, max-age=10, s-maxage=30";
+// for an hour without running the function. purgeHostingCache (purge.ts)
+// clears the CDN cache whenever a dinosaur changes.
+const pageCacheControl = "public, max-age=10, s-maxage=3600";
 
 // Pages set their own <title>, which Hono JSX hoists into <head>.
 app.use(
@@ -107,8 +108,8 @@ app.get("/:id", async (c) => {
 
 app.notFound((c) => {
   c.status(404);
-  // Overrides Hosting's 10-minute default for 404s, so a new dinosaur's page
-  // shows up as quickly as the others.
+  // Replaces Hosting's 10-minute default for 404s, so purgeHostingCache also
+  // decides when a new dinosaur's URL stops returning 404.
   c.header("Cache-Control", pageCacheControl);
   return c.render(
     <>

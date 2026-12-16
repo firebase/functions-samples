@@ -45,10 +45,11 @@ https://<project-id>.web.app
 
 ## Caching
 
-The pages, including the 404 page, send `Cache-Control: public, max-age=10, s-maxage=30`. Browsers can reuse a page for 10 seconds, and the Firebase Hosting CDN serves it for 30 seconds without running the function or querying Firestore, which absorbs traffic spikes. The error page sends `Cache-Control: no-store`. See [Manage cache behavior](https://firebase.google.com/docs/hosting/manage-cache).
+The pages, including the 404 page, send `Cache-Control: public, max-age=10, s-maxage=3600`. Browsers can reuse a page for 10 seconds, and the Firebase Hosting CDN serves it for up to an hour without running the function or querying Firestore, which absorbs traffic spikes. The error page sends `Cache-Control: no-store`. See [Manage cache behavior](https://firebase.google.com/docs/hosting/manage-cache).
 
 Hosting clears the CDN cache whenever it releases a new version, and it won't release the version that's already live, so `purgeHostingCache` clones the live version and releases the copy each time a document in `dinosaurs` is created, changed, or deleted. Changes then reach the CDN within seconds and browsers within 10 seconds. A few things to know:
 
+- The long CDN lifetime depends on the trigger. If it fails, for example because it lacks permission, a change can take up to an hour to appear. Its errors show up in the function's logs.
 - The trigger purges the project's default Hosting site, whose ID matches the project ID.
 - It runs as the default compute service account, which needs permission to create Hosting versions and releases (the Firebase Hosting Admin role, which Editor includes).
 - Each write creates a version and a release, so a bulk import creates one per document. If you write often, limit how many releases Hosting keeps in the release storage settings in the Firebase console.
