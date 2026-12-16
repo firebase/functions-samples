@@ -42,6 +42,10 @@ Open your site's Hosting URL, printed by `firebase deploy`:
 https://<project-id>.web.app
 ```
 
+## Caching
+
+The list, search, and detail pages send `Cache-Control: public, max-age=300, s-maxage=600`. Browsers can reuse a page for 5 minutes, and the Firebase Hosting CDN serves it for 10 minutes without running the function or querying Firestore, so edits to the `dinosaurs` collection can take that long to appear. Deploying Hosting clears the CDN cache. Hosting also caches the 404 page for 10 minutes by default, and the error page sends `Cache-Control: no-store`. See [Manage cache behavior](https://firebase.google.com/docs/hosting/manage-cache).
+
 ## Run locally
 
 After compiling, start the Functions and Hosting emulators:

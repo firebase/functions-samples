@@ -26,6 +26,10 @@ initializeApp();
 const db = getFirestore();
 const app = new Hono();
 
+// Lets browsers reuse a page for 5 minutes and Firebase Hosting's CDN serve it
+// for 10 without running the function. Deploying Hosting clears the CDN cache.
+const pageCacheControl = "public, max-age=300, s-maxage=600";
+
 // Pages set their own <title>, which Hono JSX hoists into <head>.
 app.use(
   jsxRenderer(({ children }) => (
@@ -52,6 +56,7 @@ app.get("/", async (c) => {
     : base.limit(20);
   const snapshot = await query.execute();
 
+  c.header("Cache-Control", pageCacheControl);
   return c.render(
     <>
       <title>Dinosaurs</title>
@@ -85,6 +90,7 @@ app.get("/:id", async (c) => {
 
   const name = String(doc.get("name") ?? "");
   const description = String(doc.get("description") ?? "");
+  c.header("Cache-Control", pageCacheControl);
   return c.render(
     <>
       <title>{name}</title>
@@ -113,6 +119,7 @@ app.onError((err, c) => {
   }
   logger.error(err);
   c.status(500);
+  c.header("Cache-Control", "no-store");
   return c.render(
     <>
       <title>Something went wrong</title>
