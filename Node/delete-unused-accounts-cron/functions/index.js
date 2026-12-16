@@ -16,7 +16,6 @@
 "use strict";
 
 /** @typedef {import("firebase-admin/auth").UserRecord} UserRecord */
-/** @typedef {typeof import("es6-promise-pool").default & typeof import("es6-promise-pool")} PromisePoolConstructor */
 
 // [START all]
 // [START import]
@@ -29,10 +28,6 @@ const {initializeApp} = require("firebase-admin/app");
 const {getAuth} = require("firebase-admin/auth");
 initializeApp();
 
-// The es6-promise-pool to limit the concurrency of promises.
-const PromisePool = /** @type {PromisePoolConstructor} */ (
-  require("es6-promise-pool")
-);
 // Maximum concurrent account deletions.
 const MAX_CONCURRENT = 3;
 // [END import]
@@ -44,12 +39,11 @@ exports.accountcleanup = onSchedule("every day 00:00", async (event) => {
   // Fetch all user details.
   const inactiveUsers = await getInactiveUsers();
 
-  // Use a pool so that we delete maximum `MAX_CONCURRENT` users in parallel.
-  const promisePool = new PromisePool(
-      () => deleteInactiveUser(inactiveUsers),
-      MAX_CONCURRENT,
-  );
-  await promisePool.start();
+  // Delete at most `MAX_CONCURRENT` users in parallel.
+  for (let i = 0; i < inactiveUsers.length; i += MAX_CONCURRENT) {
+    const batch = inactiveUsers.slice(i, i + MAX_CONCURRENT);
+    await Promise.allSettled(batch.map((user) => deleteInactiveUser(user)));
+  }
 
   logger.log("User cleanup finished");
 });
@@ -57,31 +51,22 @@ exports.accountcleanup = onSchedule("every day 00:00", async (event) => {
 
 // [START deleteInactiveUser]
 /**
- * Deletes one inactive user from the list.
- * @param {UserRecord[]} inactiveUsers
- * @return {null | Promise<void>}
+ * Deletes an inactive user.
+ * @param {UserRecord} userToDelete
+ * @return {Promise<void>}
  */
-function deleteInactiveUser(inactiveUsers) {
-  if (inactiveUsers.length > 0) {
-    const userToDelete = inactiveUsers.pop();
-
-    // Delete the inactive user.
-    return getAuth().deleteUser(userToDelete.uid).then(() => {
-      return logger.log(
-          "Deleted user account",
-          userToDelete.uid,
-          "because of inactivity",
-      );
-    }).catch((error) => {
-      return logger.error(
-          "Deletion of inactive user account",
-          userToDelete.uid,
-          "failed:",
-          error,
-      );
+async function deleteInactiveUser(userToDelete) {
+  try {
+    await getAuth().deleteUser(userToDelete.uid);
+    logger.log("User account deleted", {
+      user: userToDelete.uid,
+      reason: "inactivity",
     });
-  } else {
-    return null;
+  } catch (error) {
+    logger.error("Failed to delete user account", error, {
+      user: userToDelete.uid,
+      reason: "inactivity",
+    });
   }
 }
 // [END deleteInactiveUser]
