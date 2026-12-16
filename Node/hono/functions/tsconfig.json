@@ -11,6 +11,7 @@
   },
   "include": [
     "index.ts",
-    "app.tsx"
+    "app.tsx",
+    "purge.ts"
   ]
 }

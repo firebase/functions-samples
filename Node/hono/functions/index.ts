@@ -19,3 +19,4 @@ import { onRequest } from "firebase-functions/https";
 import app from "./app.js";
 
 export const dinosaurs = onRequest(getRequestListener(app.fetch));
+export { purgeHostingCache } from "./purge.js";
