@@ -18,7 +18,6 @@
   "homepage": "https://github.com/firebase/functions-samples#readme",
   "devDependencies": {
     "@types/marked": "^5.0.2",
-    "eslint-config-google": "^0.14.0",
     "typescript": "^6.0.3",
     "vite": "^8.3.2"
   },
@@ -28,7 +27,6 @@
     "format": "prettier --write ."
   },
   "dependencies": {
-    "eslint": "^10.12.0",
     "firebase": "^12.19.0",
     "marked": "^12.0.2"
   }

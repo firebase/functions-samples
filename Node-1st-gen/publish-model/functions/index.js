@@ -37,6 +37,7 @@ exports.createFirebaseTFLiteModel = functions.storage.object().onFinalize(async 
   const fileBucket = object.bucket; // The Storage bucket that contains the file.
   const filePath = object.name; // File path in the bucket.
   const contentType = object.contentType; // File content type. E.g. application/octet-stream
+  // oxlint-disable-next-line no-unused-vars
   const metageneration = object.metageneration; // Number of times metadata has been generated. New objects have a value of 1.
   // [END eventAttributes]
 

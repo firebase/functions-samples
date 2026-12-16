@@ -1,8 +1,5 @@
 {
   "functions": {
-    "codebase": "alerts-to-discord",
-    "predeploy": [
-      "npm --prefix \"$RESOURCE_DIR\" run lint"
-    ]
+    "codebase": "alerts-to-discord"
   }
 }

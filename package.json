@@ -8,8 +8,8 @@
     "bootstrap": "pnpm --recursive install",
     "bootstrap-1st-gen": "pnpm --recursive --filter  \"./Node-1st-gen/**\" install",
     "bootstrap-2nd-gen": "pnpm --recursive --filter  \"./Node/**\" install",
-    "lint-1st-gen": "pnpm --recursive --filter  \"./Node-1st-gen/**\" run lint",
-    "lint-2nd-gen": "pnpm --recursive --filter  \"./Node/**\" run lint",
+    "lint-1st-gen": "oxlint --deny-warnings Node-1st-gen",
+    "lint-2nd-gen": "oxlint --deny-warnings Node",
     "test-1st-gen": "pnpm --recursive --filter  \"./Node-1st-gen/**\" run test ",
     "test-2nd-gen": "pnpm --recursive --filter  \"./Node/**\" run test ",
     "compile-1st-gen": "pnpm --recursive --filter  \"./Node-1st-gen/**\" run compile ",
@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.20.5",
-    "eslint": "^8.57.1",
+    "oxlint": "^1.97.0",
     "pnpm": "^10.34.6",
     "typescript": "^7.0.2"
   },

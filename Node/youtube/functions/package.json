@@ -18,10 +18,6 @@
     "googleapis": "^173.0.0"
   },
   "devDependencies": {
-    "@typescript-eslint/eslint-plugin": "^8.71.0",
-    "@typescript-eslint/parser": "^8.71.0",
-    "eslint": "^8.57.1",
-    "eslint-config-google": "^0.14.0",
     "typescript": "^6.0.3"
   },
   "private": true

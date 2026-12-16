@@ -2,7 +2,6 @@
   "name": "functions",
   "description": "File new issue in Jira when receiving in-app feedback facilitated by Firebase App Distribution",
   "scripts": {
-    "lint": "eslint .",
     "serve": "firebase emulators:start --only functions",
     "shell": "firebase functions:shell",
     "start": "npm run shell",
@@ -17,10 +16,6 @@
   "dependencies": {
     "firebase-functions": "^7.4.0",
     "formdata-polyfill": "^4.0.10"
-  },
-  "devDependencies": {
-    "eslint": "^8.57.1",
-    "eslint-config-google": "^0.14.0"
   },
   "private": true
 }
