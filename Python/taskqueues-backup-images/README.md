@@ -32,8 +32,6 @@ You can configure this function with the following [parameter](https://firebase.
 
 An HTTP function that enqueues tasks on the queue. It uses the Firebase Admin SDK to create one task for each day to back up.
 
-Because of the way Cloud Tasks authenticates requests to the task queue function, each task needs the function's Cloud Run URL. The `get_function_url` helper looks that URL up with the Cloud Functions API.
-
 You can configure this function with the following parameters:
 
 * `BACKUP_COUNT`: Number of days to back up, starting from 1995-06-17 (the first day of publication). Defaults to 100.
@@ -84,9 +82,9 @@ gcloud functions add-iam-policy-binding backupapod \
   --role=roles/run.invoker
 ```
 
-If tasks fail with `401` or `403` (`PERMISSION_DENIED`) in the Cloud Tasks logs, check that the `roles/run.invoker` binding exists and that `get_function_url` returns the function's Cloud Run URL for the region you deployed to. Cloud Tasks mints an OIDC token for that URL, and Cloud Run rejects the token if the URL doesn't match. Also check your SDK version: `firebase-functions` for Python older than 0.4.1 rejected Cloud Tasks tokens with an `aud` error ([firebase-functions-python#157](https://github.com/firebase/firebase-functions-python/issues/157)).
+If tasks fail with `401` or `403` (`PERMISSION_DENIED`) in the Cloud Tasks logs, check that the `roles/run.invoker` binding exists. Cloud Tasks mints an OIDC token for the function's URL, and Cloud Run rejects the call if the token's service account can't invoke the function. If `enqueue` itself fails with `PERMISSION_DENIED`, the missing `roles/iam.serviceAccountUser` binding is the usual cause. Also check your SDK version: `firebase-functions` for Python older than 0.4.1 rejected Cloud Tasks tokens with an `aud` error ([firebase-functions-python#157](https://github.com/firebase/firebase-functions-python/issues/157)).
 
-The sample deploys to `us-central1`, which is the region `functions.task_queue("backupapod")` assumes when you pass a bare function name. If you deploy the function to another region, pass the full resource name instead: `task_queue("locations/europe-west1/functions/backupapod")`, and pass the same region to `get_function_url`.
+The sample deploys to `us-central1`, which is the region `functions.task_queue("backupapod")` assumes when you pass a bare function name. If you deploy the function to another region, pass the full resource name instead: `task_queue("locations/europe-west1/functions/backupapod")`.
 
 ## Test
 

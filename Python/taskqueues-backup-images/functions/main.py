@@ -14,19 +14,15 @@
 
 # [START v2imports]
 # Dependencies for task queue functions.
-from google.cloud import tasks_v2
 import requests
-from firebase_functions.options import RetryConfig, RateLimits, SupportedRegion
+from firebase_functions.options import RetryConfig, RateLimits
 
 # Dependencies for image backup.
 from datetime import datetime, timedelta
-import json
 import pathlib
 from urllib.parse import urlparse
 from firebase_admin import initialize_app, storage, functions
 from firebase_functions import https_fn, tasks_fn, params
-import google.auth
-from google.auth.transport.requests import AuthorizedSession
 # [END v2imports]
 
 app = initialize_app()
@@ -104,7 +100,6 @@ def backupapod(req: tasks_fn.CallableRequest) -> str:
 def enqueuebackuptasks(_: https_fn.Request) -> https_fn.Response:
     """Adds backup tasks to a Cloud Tasks queue."""
     task_queue = functions.task_queue("backupapod")
-    target_uri = get_function_url("backupapod")
 
     for i in range(BACKUP_COUNT):
         batch = i // HOURLY_BATCH_SIZE
@@ -120,33 +115,7 @@ def enqueuebackuptasks(_: https_fn.Request) -> https_fn.Response:
         task_options = functions.TaskOptions(
             schedule_time=schedule_time,
             dispatch_deadline_seconds=dispatch_deadline_seconds,
-            uri=target_uri,
         )
         task_queue.enqueue(body, task_options)
     return https_fn.Response(status=200, response=f"Enqueued {BACKUP_COUNT} tasks")
 # [END v2EnqueueTasks]
-
-
-# [START v2GetFunctionUri]
-def get_function_url(name: str, location: str = SupportedRegion.US_CENTRAL1.value) -> str:
-    """Get the URL of a given v2 cloud function.
-
-    Params:
-        name: the function's name
-        location: the function's location
-
-    Returns: The URL of the function
-    """
-    credentials, project_id = google.auth.default(
-        scopes=["https://www.googleapis.com/auth/cloud-platform"]
-    )
-    authed_session = AuthorizedSession(credentials)
-    url = (
-        "https://cloudfunctions.googleapis.com/v2beta/"
-        + f"projects/{project_id}/locations/{location}/functions/{name}"
-    )
-    response = authed_session.get(url)
-    data = response.json()
-    function_url = data["serviceConfig"]["uri"]
-    return function_url
-# [END v2GetFunctionUri]
