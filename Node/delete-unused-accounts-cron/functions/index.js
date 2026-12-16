@@ -83,10 +83,10 @@ async function getInactiveUsers(users = [], nextPageToken) {
   const result = await getAuth().listUsers(1000, nextPageToken);
   // Find users that have not signed in in the last 30 days.
   const inactiveUsers = result.users.filter(
-      (user) =>
-        Date.parse(
-            user.metadata.lastRefreshTime || user.metadata.lastSignInTime,
-        ) <
+    (user) =>
+      Date.parse(
+        user.metadata.lastRefreshTime || user.metadata.lastSignInTime,
+      ) <
       Date.now() - 30 * 24 * 60 * 60 * 1000,
   );
 

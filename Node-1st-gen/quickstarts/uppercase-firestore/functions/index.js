@@ -18,11 +18,11 @@
 // [START all]
 // [START import]
 // The Cloud Functions for Firebase SDK to create Cloud Functions and set up triggers.
-const functions = require('firebase-functions/v1');
+const functions = require("firebase-functions/v1");
 
 // The Firebase Admin SDK to access Firestore.
-const { initializeApp } = require("firebase-admin/app");
-const { getFirestore } = require("firebase-admin/firestore");
+const {initializeApp} = require("firebase-admin/app");
+const {getFirestore} = require("firebase-admin/firestore");
 initializeApp();
 // [END import]
 
@@ -38,9 +38,9 @@ exports.addMessage = functions.https.onRequest(async (req, res) => {
   // Push the new message into Firestore using the Firebase Admin SDK.
   const writeResult = await getFirestore()
     .collection("messages")
-    .add({ original: original });
+    .add({original: original});
   // Send back a message that we've successfully written the message
-  res.json({ result: `Message with ID: ${writeResult.id} added.` });
+  res.json({result: `Message with ID: ${writeResult.id} added.`});
   // [END adminSdkAdd]
 });
 // [END addMessage]
@@ -65,7 +65,7 @@ exports.makeUppercase = functions.firestore
     // You must return a Promise when performing asynchronous tasks inside a Functions such as
     // writing to Firestore.
     // Setting an 'uppercase' field in Firestore document returns a Promise.
-    return snap.ref.set({ uppercase }, { merge: true });
+    return snap.ref.set({uppercase}, {merge: true});
     // [END makeUppercaseBody]
   });
 // [END makeUppercase]

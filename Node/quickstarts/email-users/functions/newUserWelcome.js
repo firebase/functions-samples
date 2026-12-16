@@ -17,21 +17,21 @@
 
 // [START sendWelcomeEmail]
 // [START onCreateImport]
-const { onUserCreated } = require("firebase-functions/identity");
+const {onUserCreated} = require("firebase-functions/identity");
 // [END onCreateImport]
-const { defineSecret } = require("firebase-functions/params");
-const { logger } = require("firebase-functions");
-const { sendWelcomeEmail } = require("./utils/myEmailService");
+const {defineSecret} = require("firebase-functions/params");
+const {logger} = require("firebase-functions");
+const {sendWelcomeEmail} = require("./utils/myEmailService");
 
 const emailApiKey = defineSecret("EMAIL_API_KEY");
 
 // [START onCreateTrigger]
 exports.newUserWelcome = onUserCreated(
-  { secrets: [emailApiKey] },
+  {secrets: [emailApiKey]},
   async (event) => {
     // [END onCreateTrigger]
     // [START eventAttributes]
-    const { uid, email, displayName } = event.data;
+    const {uid, email, displayName} = event.data;
     // [END eventAttributes]
 
     if (!email) {

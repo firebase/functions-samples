@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-const functions = require('firebase-functions/v1');
-const {defineSecret} = require('firebase-functions/params');
+const functions = require("firebase-functions/v1");
+const {defineSecret} = require("firebase-functions/params");
 
-const slackWebhookUrl = defineSecret('SLACK_WEBHOOK_URL');
+const slackWebhookUrl = defineSecret("SLACK_WEBHOOK_URL");
 
 /**
  * Posts a message to Slack via a Webhook
@@ -25,7 +25,7 @@ const slackWebhookUrl = defineSecret('SLACK_WEBHOOK_URL');
  * @param {string} details
  * @return {Promise<string>}
  */
- async function postToSlack(title, details) {
+async function postToSlack(title, details) {
   const response = await fetch(slackWebhookUrl.value(), {
     method: "post",
     body: JSON.stringify({
@@ -56,40 +56,41 @@ const slackWebhookUrl = defineSecret('SLACK_WEBHOOK_URL');
 
 function getSlackmoji(term) {
   switch (term) {
-    case 'SUCCESS':
-      return ':tada:';
-    case 'FAILURE':
-      return ':broken_heart:';
-    case 'INCONCLUSIVE':
-      return ':question:';
-    case 'SKIPPED':
-      return ':arrow_heading_down:';
-    case 'VALIDATING':
-      return ':thought_balloon:';
-    case 'PENDING':
-      return ':soon:';
-    case 'FINISHED':
-      return ':white_check_mark:';
-    case 'ERROR':
-      return ':red_circle:';
-    case 'INVALID':
-      return ':large_orange_diamond:';
+    case "SUCCESS":
+      return ":tada:";
+    case "FAILURE":
+      return ":broken_heart:";
+    case "INCONCLUSIVE":
+      return ":question:";
+    case "SKIPPED":
+      return ":arrow_heading_down:";
+    case "VALIDATING":
+      return ":thought_balloon:";
+    case "PENDING":
+      return ":soon:";
+    case "FINISHED":
+      return ":white_check_mark:";
+    case "ERROR":
+      return ":red_circle:";
+    case "INVALID":
+      return ":large_orange_diamond:";
     default:
-      return '';
+      return "";
   }
 }
 
-exports.postTestResultsToSlack = functions.runWith({secrets: [slackWebhookUrl]}).testLab
-  .testMatrix()
-  .onComplete(async testMatrix => {
-    const { testMatrixId, state, outcomeSummary } = testMatrix;
+exports.postTestResultsToSlack = functions
+  .runWith({secrets: [slackWebhookUrl]})
+  .testLab.testMatrix()
+  .onComplete(async (testMatrix) => {
+    const {testMatrixId, state, outcomeSummary} = testMatrix;
 
     const title = `${getSlackmoji(state)} ${getSlackmoji(
-      outcomeSummary
+      outcomeSummary,
     )} ${testMatrixId}`;
 
     const details = `Status: *${state}* ${getSlackmoji(
-      state
+      state,
     )}\nOutcome: *${outcomeSummary}* ${getSlackmoji(outcomeSummary)}
     `;
 

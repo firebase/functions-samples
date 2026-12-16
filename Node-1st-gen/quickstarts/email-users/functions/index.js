@@ -13,16 +13,16 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-'use strict';
+"use strict";
 
-const functions = require('firebase-functions/v1');
-const {onInit} = require('firebase-functions/v1');
-const {defineSecret} = require('firebase-functions/params');
-const {Resend} = require('resend');
+const functions = require("firebase-functions/v1");
+const {onInit} = require("firebase-functions/v1");
+const {defineSecret} = require("firebase-functions/params");
+const {Resend} = require("resend");
 
 // Emails are sent with Resend (https://resend.com/).
 // TODO: Store your Resend API key in the `EMAIL_API_KEY` secret with `firebase functions:secrets:set EMAIL_API_KEY`.
-const emailApiKey = defineSecret('EMAIL_API_KEY');
+const emailApiKey = defineSecret("EMAIL_API_KEY");
 
 let resend;
 onInit(() => {
@@ -31,22 +31,25 @@ onInit(() => {
 
 // Your company name to include in the emails
 // TODO: Change this to your app or company name to customize the email sent.
-const APP_NAME = 'Cloud Storage for Firebase quickstart';
+const APP_NAME = "Cloud Storage for Firebase quickstart";
 
 // [START sendWelcomeEmail]
 /**
  * Sends a welcome email to new user.
  */
 // [START onCreateTrigger]
-exports.sendWelcomeEmail = functions.runWith({secrets: [emailApiKey]}).auth.user().onCreate((user) => {
-// [END onCreateTrigger]
-  // [START eventAttributes]
-  const email = user.email; // The email of the user.
-  const displayName = user.displayName; // The display name of the user.
-  // [END eventAttributes]
+exports.sendWelcomeEmail = functions
+  .runWith({secrets: [emailApiKey]})
+  .auth.user()
+  .onCreate((user) => {
+    // [END onCreateTrigger]
+    // [START eventAttributes]
+    const email = user.email; // The email of the user.
+    const displayName = user.displayName; // The display name of the user.
+    // [END eventAttributes]
 
-  return sendWelcomeEmail(email, displayName);
-});
+    return sendWelcomeEmail(email, displayName);
+  });
 // [END sendWelcomeEmail]
 
 // [START sendByeEmail]
@@ -54,13 +57,16 @@ exports.sendWelcomeEmail = functions.runWith({secrets: [emailApiKey]}).auth.user
  * Send an account deleted email confirmation to users who delete their accounts.
  */
 // [START onDeleteTrigger]
-exports.sendByeEmail = functions.runWith({secrets: [emailApiKey]}).auth.user().onDelete((user) => {
-// [END onDeleteTrigger]
-  const email = user.email;
-  const displayName = user.displayName;
+exports.sendByeEmail = functions
+  .runWith({secrets: [emailApiKey]})
+  .auth.user()
+  .onDelete((user) => {
+    // [END onDeleteTrigger]
+    const email = user.email;
+    const displayName = user.displayName;
 
-  return sendGoodbyeEmail(email, displayName);
-});
+    return sendGoodbyeEmail(email, displayName);
+  });
 // [END sendByeEmail]
 
 // Sends a welcome email to the given user.
@@ -70,12 +76,12 @@ async function sendWelcomeEmail(email, displayName) {
     from: `${APP_NAME} <onboarding@resend.dev>`,
     to: email,
     subject: `Welcome to ${APP_NAME}!`,
-    text: `Hey ${displayName || ''}! Welcome to ${APP_NAME}. I hope you will enjoy our service.`,
+    text: `Hey ${displayName || ""}! Welcome to ${APP_NAME}. I hope you will enjoy our service.`,
   });
   if (error) {
     throw new Error(`Failed to send welcome email: ${error.message}`);
   }
-  functions.logger.log('New welcome email sent to:', email);
+  functions.logger.log("New welcome email sent to:", email);
   return null;
 }
 
@@ -85,11 +91,11 @@ async function sendGoodbyeEmail(email, displayName) {
     from: `${APP_NAME} <onboarding@resend.dev>`,
     to: email,
     subject: `Bye!`,
-    text: `Hey ${displayName || ''}!, We confirm that we have deleted your ${APP_NAME} account.`,
+    text: `Hey ${displayName || ""}!, We confirm that we have deleted your ${APP_NAME} account.`,
   });
   if (error) {
     throw new Error(`Failed to send goodbye email: ${error.message}`);
   }
-  functions.logger.log('Account deletion confirmation email sent to:', email);
+  functions.logger.log("Account deletion confirmation email sent to:", email);
   return null;
 }

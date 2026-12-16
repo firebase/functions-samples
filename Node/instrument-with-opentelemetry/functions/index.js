@@ -24,8 +24,8 @@ const {Timer} = require("./timer");
 
 requiresRole("roles/cloudtrace.agent");
 requiresAPI(
-    "cloudtrace.googleapis.com",
-    "Needed to export OpenTelemetry traces to Google Cloud Trace",
+  "cloudtrace.googleapis.com",
+  "Needed to export OpenTelemetry traces to Google Cloud Trace",
 );
 
 initializeApp();
@@ -56,7 +56,7 @@ async function calculatePrice(productIds) {
   const timer = new Timer();
   let totalUsd = 0;
   const products = await db.getAll(
-      ...productIds.map((id) => db.doc(`products/${id}`)),
+    ...productIds.map((id) => db.doc(`products/${id}`)),
   );
   for (const product of products) {
     totalUsd += product.data()?.usd || 0;
@@ -73,17 +73,18 @@ async function calculatePrice(productIds) {
 async function calculateDiscount(productIds) {
   const timer = new Timer();
 
-
   let discountUsd = 0;
-  const processConcurrently = sliceIntoChunks(productIds, 10)
-      .map(async (productIds) => {
-        const discounts = await db.collection("discounts")
-            .where("products", "array-contains-any", productIds)
-            .get();
-        for (const discount of discounts.docs) {
-          discountUsd += discount.data().usd || 0;
-        }
-      });
+  const processConcurrently = sliceIntoChunks(productIds, 10).map(
+    async (productIds) => {
+      const discounts = await db
+        .collection("discounts")
+        .where("products", "array-contains-any", productIds)
+        .get();
+      for (const discount of discounts.docs) {
+        discountUsd += discount.data().usd || 0;
+      }
+    },
+  );
   await Promise.all(processConcurrently);
   logger.info("calculateDiscount", {calcDiscountMs: timer.measureMs()});
   return discountUsd;

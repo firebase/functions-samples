@@ -14,8 +14,7 @@
  * limitations under the License.
  */
 
-import {
-  onInAppFeedbackPublished} from "firebase-functions/alerts/appDistribution";
+import {onInAppFeedbackPublished} from "firebase-functions/alerts/appDistribution";
 import {defineInt, defineSecret, defineString} from "firebase-functions/params";
 import {URL, URLSearchParams} from "node:url";
 import * as logger from "firebase-functions/logger";
@@ -24,7 +23,8 @@ import {FormData} from "formdata-polyfill/esm.min.js";
 // The keys are either defined in .env or they are created
 // via prompt in the CLI before deploying
 const jiraUriConfig = defineString("JIRA_URI", {
-  description: "URI of your Jira instance (e.g. 'https://mysite.atlassian.net')",
+  description:
+    "URI of your Jira instance (e.g. 'https://mysite.atlassian.net')",
   input: {
     text: {
       validationRegex: /^https:\/\/.*/,
@@ -48,14 +48,15 @@ const apiTokenOwnerConfig = defineString("API_TOKEN_OWNER", {
   input: {
     text: {
       validationRegex:
-      /^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/,
+        /^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/,
       validationErrorMessage: "Please enter a valid email address",
     },
   },
 });
 const apiTokenConfig = defineSecret("API_TOKEN", {
-  description: "Jira API token. Created using " +
-      "https://id.atlassian.com/manage-profile/security/api-tokens",
+  description:
+    "Jira API token. Created using " +
+    "https://id.atlassian.com/manage-profile/security/api-tokens",
 });
 
 export const handleInAppFeedback = async (event) => {
@@ -66,17 +67,22 @@ export const handleInAppFeedback = async (event) => {
   return undefined; // returns 204 (no content) which is ignored
 };
 
-export const feedbacktojira =
-    onInAppFeedbackPublished({secrets: [apiTokenConfig]}, handleInAppFeedback);
+export const feedbacktojira = onInAppFeedbackPublished(
+  {secrets: [apiTokenConfig]},
+  handleInAppFeedback,
+);
 
 /**
  * Creates "Authorization" header value.
  * @return {string} Basic, base64-encoded "Authorization" header value
  */
 function authHeader() {
-  return "Basic " + Buffer
-      .from(apiTokenOwnerConfig.value() + ":" + apiTokenConfig.value())
-      .toString("base64");
+  return (
+    "Basic " +
+    Buffer.from(
+      apiTokenOwnerConfig.value() + ":" + apiTokenConfig.value(),
+    ).toString("base64")
+  );
 }
 
 /**
@@ -86,20 +92,21 @@ function authHeader() {
 async function createIssue(event) {
   const requestJson = await buildCreateIssueRequest(event);
   const requestBody = JSON.stringify(requestJson);
-  const response =
-        await fetch(`${jiraUriConfig.value()}/rest/api/3/issue`, {
-          method: "POST",
-          headers: {
-            "Authorization": authHeader(),
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-          },
-          body: requestBody,
-        });
+  const response = await fetch(`${jiraUriConfig.value()}/rest/api/3/issue`, {
+    method: "POST",
+    headers: {
+      Authorization: authHeader(),
+      Accept: "application/json",
+      "Content-Type": "application/json",
+    },
+    body: requestBody,
+  });
   if (!response.ok) {
-    throw new Error("Issue creation failed: " +
-                    `${response.status} ${response.statusText} for ` +
-                    requestBody);
+    throw new Error(
+      "Issue creation failed: " +
+        `${response.status} ${response.statusText} for ` +
+        requestBody,
+    );
   }
   const json = await response.json();
   return json.self; // issueUri
@@ -113,8 +120,10 @@ async function createIssue(event) {
 async function uploadScreenshot(issueUri, screenshotUri) {
   const dlResonse = await fetch(screenshotUri);
   if (!dlResonse.ok) {
-    throw new Error("Screenshot download failed: " +
-                    `${dlResonse.status} ${dlResonse.statusText}`);
+    throw new Error(
+      "Screenshot download failed: " +
+        `${dlResonse.status} ${dlResonse.statusText}`,
+    );
   }
   const blob = await dlResonse.blob();
 
@@ -125,14 +134,16 @@ async function uploadScreenshot(issueUri, screenshotUri) {
     method: "POST",
     body: form,
     headers: {
-      "Authorization": authHeader(),
-      "Accept": "application/json",
+      Authorization: authHeader(),
+      Accept: "application/json",
       "X-Atlassian-Token": "no-check",
     },
   });
   if (!ulResponse.ok) {
-    throw new Error("Screenshot upload failed: " +
-                    `${ulResponse.status} ${ulResponse.statusText}`);
+    throw new Error(
+      "Screenshot upload failed: " +
+        `${ulResponse.status} ${ulResponse.statusText}`,
+    );
   }
 }
 
@@ -141,20 +152,20 @@ async function uploadScreenshot(issueUri, screenshotUri) {
  * @param {string} testerEmail Email address of tester who filed feedback
  */
 async function lookupReporter(testerEmail) {
-  const searchUrl = new URL(
-      `${jiraUriConfig.value()}/rest/api/3/user/search`,
-  );
+  const searchUrl = new URL(`${jiraUriConfig.value()}/rest/api/3/user/search`);
   searchUrl.search = new URLSearchParams({query: testerEmail}).toString();
   const response = await fetch(searchUrl, {
     method: "GET",
     headers: {
-      "Authorization": authHeader(),
-      "Accept": "application/json",
+      Authorization: authHeader(),
+      Accept: "application/json",
     },
   });
   if (!response.ok) {
-    logger.info(`Failed to find Jira user for '${testerEmail}':` +
-                `${response.status} ${response.statusText}`);
+    logger.info(
+      `Failed to find Jira user for '${testerEmail}':` +
+        `${response.status} ${response.statusText}`,
+    );
   }
   const json = await response.json();
   return json.length > 0 ? json[0].accountId : undefined;
@@ -171,121 +182,121 @@ async function buildCreateIssueRequest(event) {
     summary = summary.substring(0, 39) + "…";
   }
   const json = {
-    "update": {},
-    "fields": {
-      "summary": summary,
-      "issuetype": {
-        "id": issueTypeIdConfig.value(),
+    update: {},
+    fields: {
+      summary: summary,
+      issuetype: {
+        id: issueTypeIdConfig.value(),
       },
-      "project": {
-        "key": projectKeyConfig.value(),
+      project: {
+        key: projectKeyConfig.value(),
       },
-      "description": {
-        "type": "doc",
-        "version": 1,
-        "content": [
+      description: {
+        type: "doc",
+        version: 1,
+        content: [
           {
-            "type": "paragraph",
-            "content": [
+            type: "paragraph",
+            content: [
               {
-                "text": "Firebase App ID: ",
-                "type": "text",
-                "marks": [
+                text: "Firebase App ID: ",
+                type: "text",
+                marks: [
                   {
-                    "type": "strong",
+                    type: "strong",
                   },
                 ],
               },
               {
-                "text": event.appId,
-                "type": "text",
+                text: event.appId,
+                type: "text",
               },
             ],
           },
           {
-            "type": "paragraph",
-            "content": [
+            type: "paragraph",
+            content: [
               {
-                "text": "App Version: ",
-                "type": "text",
-                "marks": [
+                text: "App Version: ",
+                type: "text",
+                marks: [
                   {
-                    "type": "strong",
+                    type: "strong",
                   },
                 ],
               },
               {
-                "text": event.data.payload.appVersion,
-                "type": "text",
+                text: event.data.payload.appVersion,
+                type: "text",
               },
             ],
           },
           {
-            "type": "paragraph",
-            "content": [
+            type: "paragraph",
+            content: [
               {
-                "text": "Tester Email: ",
-                "type": "text",
-                "marks": [
+                text: "Tester Email: ",
+                type: "text",
+                marks: [
                   {
-                    "type": "strong",
+                    type: "strong",
                   },
                 ],
               },
               {
-                "text": event.data.payload.testerEmail,
-                "type": "text",
+                text: event.data.payload.testerEmail,
+                type: "text",
               },
             ],
           },
           {
-            "type": "paragraph",
-            "content": [
+            type: "paragraph",
+            content: [
               {
-                "text": "Tester Name: ",
-                "type": "text",
-                "marks": [
+                text: "Tester Name: ",
+                type: "text",
+                marks: [
                   {
-                    "type": "strong",
+                    type: "strong",
                   },
                 ],
               },
               {
-                "text": event.data.payload.testerName || "None",
-                "type": "text",
+                text: event.data.payload.testerName || "None",
+                type: "text",
               },
             ],
           },
           {
-            "type": "paragraph",
-            "content": [
+            type: "paragraph",
+            content: [
               {
-                "text": "Feedback text: ",
-                "type": "text",
-                "marks": [
+                text: "Feedback text: ",
+                type: "text",
+                marks: [
                   {
-                    "type": "strong",
+                    type: "strong",
                   },
                 ],
               },
               {
-                "text": event.data.payload.text,
-                "type": "text",
+                text: event.data.payload.text,
+                type: "text",
               },
             ],
           },
           {
-            "type": "paragraph",
-            "content": [
+            type: "paragraph",
+            content: [
               {
-                "text": "Console link",
-                "type": "text",
-                "marks": [
+                text: "Console link",
+                type: "text",
+                marks: [
                   {
-                    "type": "link",
-                    "attrs": {
-                      "href": event.data.payload.feedbackConsoleUri,
-                      "title": "Firebase console",
+                    type: "link",
+                    attrs: {
+                      href: event.data.payload.feedbackConsoleUri,
+                      title: "Firebase console",
                     },
                   },
                 ],
@@ -294,12 +305,12 @@ async function buildCreateIssueRequest(event) {
           },
         ],
       },
-      "labels": [issueLabelConfig.value()],
+      labels: [issueLabelConfig.value()],
     },
   };
   const reporter = await lookupReporter(event.data.payload.testerEmail);
   if (reporter) {
-    json.fields.reporter = {"id": reporter};
+    json.fields.reporter = {id: reporter};
   }
   return json;
 }

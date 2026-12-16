@@ -29,9 +29,9 @@ exports.logtestcomplete = onTestMatrixCompleted((event) => {
 
   // Log the properties of the completed Test Matrix
   logger.log(
-      `TEST ${testMatrixId} (created at ${createTime}): ${state}. ${
-        outcomeSummary || ""
-      }`,
+    `TEST ${testMatrixId} (created at ${createTime}): ${state}. ${
+      outcomeSummary || ""
+    }`,
   );
 });
 // [END logtestcomplete]
