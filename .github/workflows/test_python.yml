@@ -12,18 +12,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-name: CI Tests
+name: Python CI Tests
 
 on:
   pull_request:
     paths:
       - 'Python/**'
+      - '.github/workflows/test_python.yml'
 
   push:
     branches:
       - main
     paths:
       - 'Python/**'
+      - '.github/workflows/test_python.yml'
 
 env:
   CI: true
@@ -37,26 +39,48 @@ permissions:
 
 jobs:
   unit:
-    name: Python Unit Tests
+    name: Python Checks
     runs-on: ubuntu-latest
     strategy:
       matrix:
         python-version:
-          - "3.10"
-          - "3.11"
+          - "3.12"
+          - "3.14"
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38 # v5.4.0
+      - name: Set up uv and Python ${{ matrix.python-version }}
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-            python-version: ${{ matrix.python-version }}
-      - name: Install dependencies
+          python-version: ${{ matrix.python-version }}
+          enable-cache: true
+          cache-dependency-glob: |
+            Python/uv.lock
+            Python/**/requirements.txt
+      - name: Install CI tools
         working-directory: ./Python
-        run: |
-          pip install uv
-          uv pip install --system -r requirements.txt
+        run: uv sync --frozen --group dev
+      - name: Format check
+        working-directory: ./Python
+        run: >-
+          uv run --no-sync python pyfmt.py --check_only
+          --exclude "**/venv/**/*.py"
+          --exclude "**/.venv/**/*.py"
+          '**/*.py'
       - name: Lint
         working-directory: ./Python
-        run: python pyfmt.py --check_only --exclude "**/venv/**/*.py" **/*.py
+        run: uv run --no-sync ruff check .
+      - name: Type check
+        working-directory: ./Python
+        env:
+          PYTHON_VERSION: ${{ matrix.python-version }}
+        run: |
+          uv run --no-sync ty check --python-version "$PYTHON_VERSION" pyfmt.py
+          while IFS= read -r req; do
+            dir="$(dirname "$req")"
+            echo "::group::Type check $dir"
+            uv run --frozen --group dev --with-requirements "$req" \
+              ty check --python-version "$PYTHON_VERSION" --extra-search-path "$dir" "$dir"
+            echo "::endgroup::"
+          done < <(find . -mindepth 2 -name requirements.txt -not -path '*/.venv/*' -not -path '*/venv/*' | sort)

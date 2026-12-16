@@ -18,6 +18,7 @@ import difflib
 import pathlib
 import re
 import subprocess
+import sys
 
 start_tag_re = re.compile(r"^([ \t]*)#\s*\[START\s+(\w+).*\]\s*\n", flags=re.MULTILINE)
 end_tag_re = re.compile(r"^\s*#\s*\[END\s+(\w+).*\][ \t]*$", flags=re.MULTILINE)
@@ -106,13 +107,13 @@ if __name__ == "__main__":
 
     files = {str(f) for fs in [pathlib.Path(".").glob(fg) for fg in args.file_or_glob] for f in fs}
     excludes = {str(f) for fs in [pathlib.Path(".").glob(fg) for fg in args.exclude] for f in fs}
-    files = files - excludes
+    files = sorted(files - excludes)
 
     if args.check_only:
         diff_count = check_and_diff(files)
         if diff_count != 0:
             print(f"{diff_count} files would be reformatted.")
             print(f"Run {argparser.prog} to reformat in place.")
-        exit(diff_count)
+        sys.exit(diff_count)
     else:
         reformat_in_place(files)

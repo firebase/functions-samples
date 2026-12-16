@@ -14,13 +14,11 @@
 
 # [START v2imports]
 # Dependencies for task queue functions.
-from google.cloud import tasks_v2
 import requests
 from firebase_functions.options import RetryConfig, RateLimits, SupportedRegion
 
 # Dependencies for image backup.
 from datetime import datetime, timedelta
-import json
 import pathlib
 from urllib.parse import urlparse
 from firebase_admin import initialize_app, storage, functions
@@ -90,7 +88,7 @@ def backupapod(req: tasks_fn.CallableRequest) -> str:
     pic_blob = bucket.blob(f"apod/{date}{ext}")
     try:
         pic_blob.upload_from_string(pic_resp.content, content_type=pic_type)
-    except:
+    except Exception:
         raise https_fn.HttpsError(
             code=https_fn.FunctionsErrorCode.INTERNAL, message="Uh-oh. Something broke."
         )

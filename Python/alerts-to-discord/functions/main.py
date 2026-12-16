@@ -34,7 +34,7 @@ def post_message_to_discord(
         message_body: The message to post (Discord Markdown)
     """
     if webhook_url == "":
-        raise EnvironmentError(
+        raise OSError(
             "No webhook URL found. Set the Discord Webhook URL before deploying. "
             "Learn more about Discord webhooks here: "
             "https://support.discord.com/hc/en-us/articles/228383668-Intro-to-Webhooks"
@@ -81,7 +81,7 @@ ID: `{issue.id}`
         else:
             response.raise_for_status()
         # [END v2SendToDiscord]
-    except (EnvironmentError, requests.HTTPError) as error:
+    except (OSError, requests.HTTPError) as error:
         print(f"Unable to post fatal Crashlytics alert {issue.id} for {app_id} to Discord.", error)
 
 
@@ -110,7 +110,7 @@ UDID **{app_dist.tester_device_identifier}** for {app_dist.tester_device_model_n
         else:
             response.raise_for_status()
         # [END v2SendNewTesterIosDeviceToDiscord]
-    except (EnvironmentError, requests.HTTPError) as error:
+    except (OSError, requests.HTTPError) as error:
         print(
             f"Unable to post iOS device registration alert for {app_dist.tester_email} to Discord.",
             error,
@@ -152,6 +152,6 @@ Number of samples checked: {perf.num_samples}
         else:
             response.raise_for_status()
         # [END v2SendPerformanceAlertToDiscord]
-    except (EnvironmentError, requests.HTTPError) as error:
+    except (OSError, requests.HTTPError) as error:
         print(f"Unable to post Firebase Performance alert {perf.event_name} to Discord.", error)
 # [END v2Alerts]
