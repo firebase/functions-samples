@@ -1,0 +1,10 @@
+# pnpm reads these settings whenever it runs in this directory, including during
+# the Cloud Functions build, which only receives the functions/ directory.
+
+# The build installs dependencies with the latest pnpm, which fails when a
+# dependency has a build script nobody approved. None of this sample's
+# dependencies need their build scripts at runtime, so skip them.
+strictDepBuilds: false
+
+# Same supply-chain cooldown as Node/pnpm-workspace.yaml.
+minimumReleaseAge: 4320

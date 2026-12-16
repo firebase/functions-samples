@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@google-cloud/firestore": "^9.4.1",
+    "@google-cloud/functions-framework": "^5.0.5",
     "@hono/node-server": "^2.1.11",
     "firebase-admin": "^14.6.0",
     "firebase-functions": "^7.4.0",
