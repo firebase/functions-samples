@@ -14,13 +14,13 @@
  * limitations under the License.
  */
 
-import { documentMatches, score } from "@google-cloud/firestore/pipelines";
-import { initializeApp } from "firebase-admin/app";
-import { getFirestore } from "firebase-admin/firestore";
+import {documentMatches, score} from "@google-cloud/firestore/pipelines";
+import {initializeApp} from "firebase-admin/app";
+import {getFirestore} from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
-import { Hono } from "hono";
-import { HTTPException } from "hono/http-exception";
-import { jsxRenderer } from "hono/jsx-renderer";
+import {Hono} from "hono";
+import {HTTPException} from "hono/http-exception";
+import {jsxRenderer} from "hono/jsx-renderer";
 
 initializeApp();
 const db = getFirestore();
@@ -32,7 +32,7 @@ const pageCacheControl = "public, max-age=10, s-maxage=30";
 
 // Pages set their own <title>, which Hono JSX hoists into <head>.
 app.use(
-  jsxRenderer(({ children }) => (
+  jsxRenderer(({children}) => (
     <html lang="en">
       <head>
         <meta charset="utf-8" />
@@ -71,7 +71,11 @@ app.get("/", async (c) => {
         {snapshot.results.map((doc) => {
           const id = doc.id;
           const name = String(doc.get("name") ?? "");
-          return <li>{id ? <a href={`/${encodeURIComponent(id)}`}>{name}</a> : name}</li>;
+          return (
+            <li>
+              {id ? <a href={`/${encodeURIComponent(id)}`}>{name}</a> : name}
+            </li>
+          );
         })}
       </ul>
     </>,

@@ -24,14 +24,14 @@ Serves a [Hono](https://hono.dev/) JSX app through [Firebase Hosting](https://fi
     --async
   ```
 
-- [Firebase CLI](https://firebase.google.com/docs/cli) (`firebase login`) and [pnpm](https://pnpm.io/).
+- [Firebase CLI](https://firebase.google.com/docs/cli) (`firebase login`) and [Node.js](https://nodejs.org/) 24.
 
 ## Setup and deploy
 
 ```bash
 cd functions
-pnpm install
-pnpm run compile
+npm install
+npm run compile
 cd ..
 firebase use --add
 firebase deploy --only functions,hosting

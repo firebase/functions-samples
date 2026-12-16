@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-import { getRequestListener } from "@hono/node-server";
-import { onRequest } from "firebase-functions/https";
+import {getRequestListener} from "@hono/node-server";
+import {onRequest} from "firebase-functions/https";
 import app from "./app.js";
 
 export const dinosaurs = onRequest(getRequestListener(app.fetch));
-export { purgeHostingCache } from "./purge.js";
+export {purgeHostingCache} from "./purge.js";

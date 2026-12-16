@@ -2,7 +2,7 @@
   "functions": {
     "source": "functions",
     "predeploy": [
-      "pnpm --prefix \"$RESOURCE_DIR\" run compile"
+      "npm --prefix \"$RESOURCE_DIR\" run compile"
     ]
   },
   "hosting": {
