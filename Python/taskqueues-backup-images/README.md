@@ -73,13 +73,12 @@ gcloud iam service-accounts add-iam-policy-binding ${PROJECT_NUMBER}-compute@dev
   --role=roles/iam.serviceAccountUser
 ```
 
-* To invoke the task queue function, `roles/run.invoker` on the function:
+* To invoke the task queue function, `roles/run.invoker` on the underlying Cloud Run service:
 
 ```
-gcloud functions add-iam-policy-binding backupapod \
+gcloud functions add-invoker-policy-binding backupapod \
   --region=us-central1 \
-  --member=serviceAccount:${PROJECT_NUMBER}-compute@developer.gserviceaccount.com \
-  --role=roles/run.invoker
+  --member=serviceAccount:${PROJECT_NUMBER}-compute@developer.gserviceaccount.com
 ```
 
 If tasks fail with `401` or `403` (`PERMISSION_DENIED`) in the Cloud Tasks logs, check that the `roles/run.invoker` binding exists. Cloud Tasks mints an OIDC token for the function's URL, and Cloud Run rejects the call if the token's service account can't invoke the function. If `enqueue` itself fails with `PERMISSION_DENIED`, the missing `roles/iam.serviceAccountUser` binding is the usual cause. Also check your SDK version: `firebase-functions` for Python older than 0.4.1 rejected Cloud Tasks tokens with an `aud` error ([firebase-functions-python#157](https://github.com/firebase/firebase-functions-python/issues/157)).
