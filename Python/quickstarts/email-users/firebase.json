@@ -1,0 +1,26 @@
+{
+  "functions": {
+    "source": "functions",
+    "codebase": "email-users",
+    "ignore": [
+      "venv",
+      ".venv",
+      ".git",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "*.local",
+      "__pycache__"
+    ]
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "functions": {
+      "port": 5001
+    },
+    "ui": {
+      "enabled": true
+    }
+  }
+}
