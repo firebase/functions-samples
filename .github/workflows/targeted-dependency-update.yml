@@ -29,9 +29,10 @@ jobs:
           version: 10
       - name: Update specific Node packages
         run: |
-          # Use the -r (recursive) flag to find all package.json files
-          # and update ONLY the listed packages to the latest version
-          pnpm up -L -r firebase-functions firebase-admin
+          # Update inside each Node workspace so pnpm updates the shared
+          # workspace lockfiles instead of creating per-sample lockfiles.
+          pnpm --dir Node up -L -r firebase-functions firebase-admin
+          pnpm --dir Node-1st-gen up -L -r firebase-functions firebase-admin
 
       # --- PYTHON SECTION (Using a Shell Loop) ---
       - name: Update specific Python packages

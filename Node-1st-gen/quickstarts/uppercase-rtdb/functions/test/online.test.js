@@ -20,8 +20,11 @@
 // Visit https://firebase.google.com/docs/functions/unit-testing to learn more
 // about using the `firebase-functions-test` SDK.
 
-jest.mock("jose", () => ({}));
-jest.mock("jwks-rsa", () => ({}));
+const jwksRsaPath = require.resolve("jwks-rsa", {
+  paths: [require.resolve("firebase-admin")],
+});
+jest.doMock(require.resolve("jose", {paths: [jwksRsaPath]}), () => ({}));
+jest.doMock(jwksRsaPath, () => ({}));
 
 const admin = require("firebase-admin");
 // Require and initialize firebase-functions-test in "online mode" with your project's

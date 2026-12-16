@@ -1,7 +1,10 @@
 // @ts-nocheck
 // Disable strict type-checking on this legacy JavaScript file against Admin SDK v14 modular definitions when evaluated under monorepo root tsc checkJs.
-jest.mock("jose", () => ({}));
-jest.mock("jwks-rsa", () => ({}));
+const jwksRsaPath = require.resolve("jwks-rsa", {
+  paths: [require.resolve("firebase-admin")],
+});
+jest.doMock(require.resolve("jose", {paths: [jwksRsaPath]}), () => ({}));
+jest.doMock(jwksRsaPath, () => ({}));
 
 const test = require("firebase-functions-test")();
 const admin = require("firebase-admin");

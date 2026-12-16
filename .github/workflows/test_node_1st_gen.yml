@@ -71,7 +71,7 @@ jobs:
           cache: 'pnpm'
           cache-dependency-path: |
             pnpm-lock.yaml
-            Node-1st-gen/**/pnpm-lock.yaml
+            Node-1st-gen/pnpm-lock.yaml
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm run bootstrap-1st-gen
