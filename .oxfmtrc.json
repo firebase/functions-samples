@@ -1,0 +1,6 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "bracketSpacing": false,
+  "printWidth": 80,
+  "ignorePatterns": ["**/node_modules/**", "**/lib/**", "**/dist/**", "**/build/**"]
+}

@@ -13,15 +13,17 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-'use strict';
+"use strict";
 
 /** @typedef {typeof import('es6-promise-pool').default & typeof import('es6-promise-pool')} PromisePoolConstructor */
 
-const functions = require('firebase-functions/v1');
-const { initializeApp } = require('firebase-admin/app');
-const { getAuth } = require('firebase-admin/auth');
+const functions = require("firebase-functions/v1");
+const {initializeApp} = require("firebase-admin/app");
+const {getAuth} = require("firebase-admin/auth");
 initializeApp();
-const PromisePool = /** @type {PromisePoolConstructor} */ (require('es6-promise-pool'));
+const PromisePool = /** @type {PromisePoolConstructor} */ (
+  require("es6-promise-pool")
+);
 // Maximum concurrent account deletions.
 const MAX_CONCURRENT = 3;
 
@@ -29,16 +31,21 @@ const MAX_CONCURRENT = 3;
  * Run once a day at midnight, to cleanup the users
  * Manually run the task here https://console.cloud.google.com/cloudscheduler
  */
-exports.accountcleanup = functions.pubsub.schedule('every day 00:00').onRun(async context => {
-  // Fetch all user details.
-  const inactiveUsers = await getInactiveUsers();
+exports.accountcleanup = functions.pubsub
+  .schedule("every day 00:00")
+  .onRun(async (context) => {
+    // Fetch all user details.
+    const inactiveUsers = await getInactiveUsers();
 
-  // Use a pool so that we delete maximum `MAX_CONCURRENT` users in parallel.
-  const promisePool = new PromisePool(() => deleteInactiveUser(inactiveUsers), MAX_CONCURRENT);
-  await promisePool.start();
+    // Use a pool so that we delete maximum `MAX_CONCURRENT` users in parallel.
+    const promisePool = new PromisePool(
+      () => deleteInactiveUser(inactiveUsers),
+      MAX_CONCURRENT,
+    );
+    await promisePool.start();
 
-  functions.logger.log('User cleanup finished');
-});
+    functions.logger.log("User cleanup finished");
+  });
 
 /**
  * Deletes one inactive user from the list.
@@ -46,22 +53,25 @@ exports.accountcleanup = functions.pubsub.schedule('every day 00:00').onRun(asyn
 function deleteInactiveUser(inactiveUsers) {
   if (inactiveUsers.length > 0) {
     const userToDelete = inactiveUsers.pop();
-    
+
     // Delete the inactive user.
-    return getAuth().deleteUser(userToDelete.uid).then(() => {
-      return functions.logger.log(
-        'Deleted user account',
-        userToDelete.uid,
-        'because of inactivity'
-      );
-    }).catch((error) => {
-      return functions.logger.error(
-        'Deletion of inactive user account',
-        userToDelete.uid,
-        'failed:',
-        error
-      );
-    });
+    return getAuth()
+      .deleteUser(userToDelete.uid)
+      .then(() => {
+        return functions.logger.log(
+          "Deleted user account",
+          userToDelete.uid,
+          "because of inactivity",
+        );
+      })
+      .catch((error) => {
+        return functions.logger.error(
+          "Deletion of inactive user account",
+          userToDelete.uid,
+          "failed:",
+          error,
+        );
+      });
   } else {
     return null;
   }
@@ -74,15 +84,20 @@ async function getInactiveUsers(users = [], nextPageToken) {
   const result = await getAuth().listUsers(1000, nextPageToken);
   // Find users that have not signed in in the last 30 days.
   const inactiveUsers = result.users.filter(
-      user => Date.parse(user.metadata.lastRefreshTime || user.metadata.lastSignInTime) < (Date.now() - 30 * 24 * 60 * 60 * 1000));
-  
+    (user) =>
+      Date.parse(
+        user.metadata.lastRefreshTime || user.metadata.lastSignInTime,
+      ) <
+      Date.now() - 30 * 24 * 60 * 60 * 1000,
+  );
+
   // Concat with list of previously found inactive users if there was more than 1000 users.
   users = users.concat(inactiveUsers);
-  
+
   // If there are more users to fetch we fetch them.
   if (result.pageToken) {
     return getInactiveUsers(users, result.pageToken);
   }
-  
+
   return users;
 }

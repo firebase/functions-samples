@@ -86,13 +86,16 @@ exports.checkEmailDomain = beforeEmailSent((event) => {
   // Only users of a specific domain can receive emails.
   if (!email) {
     // Throw an HttpsError so that Firebase Auth rejects the email sending.
-    throw new HttpsError("invalid-argument",
-        "No email was found in the CloudEvent");
+    throw new HttpsError(
+      "invalid-argument",
+      "No email was found in the CloudEvent",
+    );
   }
   if (!email.endsWith("@acme.com")) {
-    throw new HttpsError("permission-denied",
-        "Only users from the acme.com domain can " +
-        "authenticate");
+    throw new HttpsError(
+      "permission-denied",
+      "Only users from the acme.com domain can " + "authenticate",
+    );
   }
   // [END v2emailHttpsError]
 });
@@ -110,15 +113,17 @@ exports.checkPhoneNumber = beforeSmsSent((event) => {
   // [END v2beforeSmsSentFunctionTrigger]
   // [START v2readSmsUser]
   // Phone number passed from the CloudEvent.
-  const phoneNumber = event.data?.phoneNumber ||
-    event.additionalUserInfo?.phoneNumber;
+  const phoneNumber =
+    event.data?.phoneNumber || event.additionalUserInfo?.phoneNumber;
   // [END v2readSmsUser]
 
   // [START v2smsHttpsError]
   if (!phoneNumber) {
     // Throw an HttpsError so that Firebase Auth rejects the SMS sending.
-    throw new HttpsError("invalid-argument",
-        "No phone number was found in the CloudEvent");
+    throw new HttpsError(
+      "invalid-argument",
+      "No phone number was found in the CloudEvent",
+    );
   }
 
   // Only users of a specific region can receive SMS.

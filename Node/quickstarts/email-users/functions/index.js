@@ -15,8 +15,8 @@
  */
 "use strict";
 
-const { newUserWelcome } = require("./newUserWelcome");
-const { deletedUserFarewell } = require("./deletedUserFarewell");
+const {newUserWelcome} = require("./newUserWelcome");
+const {deletedUserFarewell} = require("./deletedUserFarewell");
 const {
   sendWelcomeEmailToTenant,
   sendWelcomeEmailNoTenant,

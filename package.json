@@ -13,10 +13,15 @@
     "test-1st-gen": "pnpm --recursive --filter  \"./Node-1st-gen/**\" run test ",
     "test-2nd-gen": "pnpm --recursive --filter  \"./Node/**\" run test ",
     "compile-1st-gen": "pnpm --recursive --filter  \"./Node-1st-gen/**\" run compile ",
-    "compile-2nd-gen": "pnpm --recursive --filter  \"./Node/**\" run compile "
+    "compile-2nd-gen": "pnpm --recursive --filter  \"./Node/**\" run compile ",
+    "format-1st-gen": "oxfmt --no-error-on-unmatched-pattern 'Node-1st-gen/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'",
+    "format-2nd-gen": "oxfmt --no-error-on-unmatched-pattern 'Node/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'",
+    "format-check-1st-gen": "oxfmt --check --no-error-on-unmatched-pattern 'Node-1st-gen/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'",
+    "format-check-2nd-gen": "oxfmt --check --no-error-on-unmatched-pattern 'Node/**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}'"
   },
   "devDependencies": {
     "@types/node": "^22.20.5",
+    "oxfmt": "^0.82.0",
     "oxlint": "^1.97.0",
     "pnpm": "^10.34.6",
     "typescript": "^7.0.2"

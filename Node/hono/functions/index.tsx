@@ -14,12 +14,12 @@
  * limitations under the License.
  */
 
-import { documentMatches, score } from "@google-cloud/firestore/pipelines";
-import { getRequestListener } from "@hono/node-server";
-import { initializeApp } from "firebase-admin/app";
-import { getFirestore } from "firebase-admin/firestore";
-import { onRequest } from "firebase-functions/https";
-import { Hono } from "hono";
+import {documentMatches, score} from "@google-cloud/firestore/pipelines";
+import {getRequestListener} from "@hono/node-server";
+import {initializeApp} from "firebase-admin/app";
+import {getFirestore} from "firebase-admin/firestore";
+import {onRequest} from "firebase-functions/https";
+import {Hono} from "hono";
 
 initializeApp();
 const db = getFirestore();
@@ -51,11 +51,15 @@ app.get("/", async (c) => {
           {snapshot.results.map((doc) => {
             const id = doc.id;
             const name = String(doc.get("name") ?? "");
-            return <li>{id ? <a href={`/${encodeURIComponent(id)}`}>{name}</a> : name}</li>;
+            return (
+              <li>
+                {id ? <a href={`/${encodeURIComponent(id)}`}>{name}</a> : name}
+              </li>
+            );
           })}
         </ul>
       </body>
-    </html>
+    </html>,
   );
 });
 
@@ -78,7 +82,7 @@ app.get("/:id", async (c) => {
         <p>{description}</p>
         <a href="/">Back to all dinosaurs</a>
       </body>
-    </html>
+    </html>,
   );
 });
 

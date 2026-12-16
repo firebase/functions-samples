@@ -13,26 +13,26 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-'use strict';
+"use strict";
 
-const functions = require('firebase-functions/v1');
-const {onInit} = require('firebase-functions/v1');
-const {defineSecret} = require('firebase-functions/params');
-const { initializeApp } = require('firebase-admin/app');
-const { getFirestore } = require('firebase-admin/firestore');
+const functions = require("firebase-functions/v1");
+const {onInit} = require("firebase-functions/v1");
+const {defineSecret} = require("firebase-functions/params");
+const {initializeApp} = require("firebase-admin/app");
+const {getFirestore} = require("firebase-admin/firestore");
 initializeApp();
-const { Logging } = require('@google-cloud/logging');
+const {Logging} = require("@google-cloud/logging");
 const logging = new Logging({
   projectId: process.env.GCLOUD_PROJECT,
 });
 
-const Stripe = require('stripe');
-const stripeSecret = defineSecret('STRIPE_SECRET');
+const Stripe = require("stripe");
+const stripeSecret = defineSecret("STRIPE_SECRET");
 
 let stripe;
 onInit(() => {
   stripe = new Stripe(stripeSecret.value(), {
-    apiVersion: '2026-08-26.dahlia',
+    apiVersion: "2026-08-26.dahlia",
   });
 });
 
@@ -41,30 +41,33 @@ onInit(() => {
  *
  * @see https://stripe.com/docs/payments/save-and-reuse#web-create-customer
  */
-exports.createStripeCustomer = functions.runWith({secrets: [stripeSecret]}).auth.user().onCreate(async (user) => {
-  const customer = await stripe.customers.create({ email: user.email });
-  const intent = await stripe.setupIntents.create({
-    customer: customer.id,
+exports.createStripeCustomer = functions
+  .runWith({secrets: [stripeSecret]})
+  .auth.user()
+  .onCreate(async (user) => {
+    const customer = await stripe.customers.create({email: user.email});
+    const intent = await stripe.setupIntents.create({
+      customer: customer.id,
+    });
+    await getFirestore().collection("stripe_customers").doc(user.uid).set({
+      customer_id: customer.id,
+      setup_secret: intent.client_secret,
+    });
+    return;
   });
-  await getFirestore().collection('stripe_customers').doc(user.uid).set({
-    customer_id: customer.id,
-    setup_secret: intent.client_secret,
-  });
-  return;
-});
 
 /**
  * When adding the payment method ID on the client,
  * this function is triggered to retrieve the payment method details.
  */
-exports.addPaymentMethodDetails = functions.runWith({secrets: [stripeSecret]}).firestore
-  .document('/stripe_customers/{userId}/payment_methods/{pushId}')
+exports.addPaymentMethodDetails = functions
+  .runWith({secrets: [stripeSecret]})
+  .firestore.document("/stripe_customers/{userId}/payment_methods/{pushId}")
   .onCreate(async (snap, context) => {
     try {
       const paymentMethodId = snap.data().id;
-      const paymentMethod = await stripe.paymentMethods.retrieve(
-        paymentMethodId
-      );
+      const paymentMethod =
+        await stripe.paymentMethods.retrieve(paymentMethodId);
       await snap.ref.set(paymentMethod);
       // Look up the Stripe customer id.
       const customer = (await snap.ref.parent.parent.get()).data().customer_id;
@@ -76,12 +79,12 @@ exports.addPaymentMethodDetails = functions.runWith({secrets: [stripeSecret]}).f
         {
           setup_secret: intent.client_secret,
         },
-        { merge: true }
+        {merge: true},
       );
       return;
     } catch (error) {
-      await snap.ref.set({ error: userFacingMessage(error) }, { merge: true });
-      await reportError(error, { user: context.params.userId });
+      await snap.ref.set({error: userFacingMessage(error)}, {merge: true});
+      await reportError(error, {user: context.params.userId});
     }
   });
 
@@ -94,10 +97,11 @@ exports.addPaymentMethodDetails = functions.runWith({secrets: [stripeSecret]}).f
 
 // [START chargecustomer]
 
-exports.createStripePayment = functions.runWith({secrets: [stripeSecret]}).firestore
-  .document('stripe_customers/{userId}/payments/{pushId}')
+exports.createStripePayment = functions
+  .runWith({secrets: [stripeSecret]})
+  .firestore.document("stripe_customers/{userId}/payments/{pushId}")
   .onCreate(async (snap, context) => {
-    const { amount, currency, payment_method } = snap.data();
+    const {amount, currency, payment_method} = snap.data();
     try {
       // Look up the Stripe customer id.
       const customer = (await snap.ref.parent.parent.get()).data().customer_id;
@@ -112,9 +116,9 @@ exports.createStripePayment = functions.runWith({secrets: [stripeSecret]}).fires
           payment_method,
           off_session: false,
           confirm: true,
-          confirmation_method: 'manual',
+          confirmation_method: "manual",
         },
-        { idempotencyKey }
+        {idempotencyKey},
       );
       // If the result is successful, write it back to the database.
       await snap.ref.set(payment);
@@ -122,8 +126,8 @@ exports.createStripePayment = functions.runWith({secrets: [stripeSecret]}).fires
       // We want to capture errors and render them in a user-friendly way, while
       // still logging an exception to Error Reporting.
       functions.logger.log(error);
-      await snap.ref.set({ error: userFacingMessage(error) }, { merge: true });
-      await reportError(error, { user: context.params.userId });
+      await snap.ref.set({error: userFacingMessage(error)}, {merge: true});
+      await reportError(error, {user: context.params.userId});
     }
   });
 
@@ -135,12 +139,13 @@ exports.createStripePayment = functions.runWith({secrets: [stripeSecret]}).fires
  *
  * @see https://stripe.com/docs/payments/accept-a-payment-synchronously#web-confirm-payment
  */
-exports.confirmStripePayment = functions.runWith({secrets: [stripeSecret]}).firestore
-  .document('stripe_customers/{userId}/payments/{pushId}')
+exports.confirmStripePayment = functions
+  .runWith({secrets: [stripeSecret]})
+  .firestore.document("stripe_customers/{userId}/payments/{pushId}")
   .onUpdate(async (change, context) => {
-    if (change.after.data().status === 'requires_confirmation') {
+    if (change.after.data().status === "requires_confirmation") {
       const payment = await stripe.paymentIntents.confirm(
-        change.after.data().id
+        change.after.data().id,
       );
       change.after.ref.set(payment);
     }
@@ -149,28 +154,31 @@ exports.confirmStripePayment = functions.runWith({secrets: [stripeSecret]}).fire
 /**
  * When a user deletes their account, clean up after them
  */
-exports.cleanupUser = functions.runWith({secrets: [stripeSecret]}).auth.user().onDelete(async (user) => {
-  const dbRef = getFirestore().collection('stripe_customers');
-  const customer = (await dbRef.doc(user.uid).get()).data();
-  await stripe.customers.del(customer.customer_id);
-  // Delete the customers payments & payment methods in firestore.
-  const batch = getFirestore().batch();
-  const paymetsMethodsSnapshot = await dbRef
-    .doc(user.uid)
-    .collection('payment_methods')
-    .get();
-  paymetsMethodsSnapshot.forEach((snap) => batch.delete(snap.ref));
-  const paymentsSnapshot = await dbRef
-    .doc(user.uid)
-    .collection('payments')
-    .get();
-  paymentsSnapshot.forEach((snap) => batch.delete(snap.ref));
+exports.cleanupUser = functions
+  .runWith({secrets: [stripeSecret]})
+  .auth.user()
+  .onDelete(async (user) => {
+    const dbRef = getFirestore().collection("stripe_customers");
+    const customer = (await dbRef.doc(user.uid).get()).data();
+    await stripe.customers.del(customer.customer_id);
+    // Delete the customers payments & payment methods in firestore.
+    const batch = getFirestore().batch();
+    const paymetsMethodsSnapshot = await dbRef
+      .doc(user.uid)
+      .collection("payment_methods")
+      .get();
+    paymetsMethodsSnapshot.forEach((snap) => batch.delete(snap.ref));
+    const paymentsSnapshot = await dbRef
+      .doc(user.uid)
+      .collection("payments")
+      .get();
+    paymentsSnapshot.forEach((snap) => batch.delete(snap.ref));
 
-  await batch.commit();
+    await batch.commit();
 
-  await dbRef.doc(user.uid).delete();
-  return;
-});
+    await dbRef.doc(user.uid).delete();
+    return;
+  });
 
 /**
  * To keep on top of errors, we should raise a verbose error report with Error Reporting rather
@@ -184,7 +192,7 @@ function reportError(err, context = {}) {
   // This is the name of the log stream that will receive the log
   // entry. This name can be any valid log stream name, but must contain "err"
   // in order for the error to be picked up by Error Reporting.
-  const logName = 'errors';
+  const logName = "errors";
   const log = logging.log(logName);
 
   // The name of the function, as set by the Cloud Functions runtime.
@@ -194,8 +202,8 @@ function reportError(err, context = {}) {
   // https://cloud.google.com/logging/docs/api/ref_v2beta1/rest/v2beta1/MonitoredResource
   const metadata = {
     resource: {
-      type: 'cloud_function',
-      labels: { function_name: functionName },
+      type: "cloud_function",
+      labels: {function_name: functionName},
     },
   };
 
@@ -204,7 +212,7 @@ function reportError(err, context = {}) {
     message: err.stack,
     serviceContext: {
       service: functionName,
-      resourceType: 'cloud_function',
+      resourceType: "cloud_function",
     },
     context: context,
   };
@@ -228,5 +236,5 @@ function reportError(err, context = {}) {
 function userFacingMessage(error) {
   return error.type
     ? error.message
-    : 'An error occurred, developers have been alerted';
+    : "An error occurred, developers have been alerted";
 }

@@ -21,6 +21,7 @@ on:
       - '.npmrc'
       - 'package.json'
       - 'pnpm-lock.yaml'
+      - '.oxfmtrc.json'
       - '.oxlintrc.json'
       - 'tsconfig.template.json'
       - '.github/workflows/test_node_1st_gen.yml'
@@ -32,6 +33,7 @@ on:
       - '.npmrc'
       - 'package.json'
       - 'pnpm-lock.yaml'
+      - '.oxfmtrc.json'
       - '.oxlintrc.json'
       - 'tsconfig.template.json'
       - '.github/workflows/test_node_1st_gen.yml'
@@ -73,6 +75,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
       - run: pnpm run bootstrap-1st-gen
+      - run: pnpm run format-check-1st-gen
       - run: pnpm run lint-1st-gen
       - run: pnpm run compile-1st-gen
       - run: pnpm run test-1st-gen

@@ -16,18 +16,24 @@
  */
 
 // [START remote_config_server_vertex_init]
-const { onCall, HttpsError } = require("firebase-functions/https");
-const { requiresRole, requiresAPI } = require("firebase-functions");
+const {onCall, HttpsError} = require("firebase-functions/https");
+const {requiresRole, requiresAPI} = require("firebase-functions");
 const logger = require("firebase-functions/logger");
 
-const { initializeApp } = require("firebase-admin/app");
-const { VertexAI } = require("@google-cloud/vertexai");
-const { getRemoteConfig } = require("firebase-admin/remote-config");
+const {initializeApp} = require("firebase-admin/app");
+const {VertexAI} = require("@google-cloud/vertexai");
+const {getRemoteConfig} = require("firebase-admin/remote-config");
 
 requiresRole("roles/aiplatform.user");
 requiresRole("roles/cloudconfig.viewer");
-requiresAPI("aiplatform.googleapis.com", "Needed to query Vertex AI Gemini models");
-requiresAPI("firebaseremoteconfig.googleapis.com", "Needed to fetch server-side Remote Config templates");
+requiresAPI(
+  "aiplatform.googleapis.com",
+  "Needed to query Vertex AI Gemini models",
+);
+requiresAPI(
+  "firebaseremoteconfig.googleapis.com",
+  "Needed to fetch server-side Remote Config templates",
+);
 
 // Set and check environment variables.
 const project = process.env.GCLOUD_PROJECT;
@@ -110,7 +116,7 @@ exports.callVertexWithRC = onCall(
       const userInput = data.data.prompt || "";
 
       // Instantiate Vertex AI.
-      const vertex_ai = new VertexAI({ project: project, location: location });
+      const vertex_ai = new VertexAI({project: project, location: location});
       const generativeModel = vertex_ai.getGenerativeModel({
         model: textModel,
         safety_settings: safetySettings,
@@ -140,7 +146,7 @@ exports.callVertexWithRC = onCall(
         safetySettings,
         " in ",
         location,
-        "\n"
+        "\n",
       );
 
       const result = await generativeModel.generateContentStream(chatInput);
@@ -157,6 +163,6 @@ exports.callVertexWithRC = onCall(
       logger.error(error);
       throw new HttpsError("internal", "Internal server error");
     }
-  }
+  },
 );
 // [END remote_config_server_vertex_function_logic]

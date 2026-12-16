@@ -13,33 +13,39 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-'use strict';
+"use strict";
 
-const { initializeApp } = require('firebase-admin/app');
-const { getMessaging } = require('firebase-admin/messaging');
-const functions = require('firebase-functions/v1');
-const {defineSecret} = require('firebase-functions/params');
+const {initializeApp} = require("firebase-admin/app");
+const {getMessaging} = require("firebase-admin/messaging");
+const functions = require("firebase-functions/v1");
+const {defineSecret} = require("firebase-functions/params");
 initializeApp();
 
 // TODO: Make sure you configure the 'DEV_MOTIVATOR_DEVICE_TOKEN' secret.
-const devMotivatorDeviceToken = defineSecret('DEV_MOTIVATOR_DEVICE_TOKEN');
+const devMotivatorDeviceToken = defineSecret("DEV_MOTIVATOR_DEVICE_TOKEN");
 
 /**
  * Triggers when the app is opened the first time in a user device and sends a notification to your developer device.
  *
  * The device model name, the city and the country of the user are sent in the notification message
  */
-exports.appinstalled = functions.runWith({secrets: [devMotivatorDeviceToken]}).analytics.event('first_open').onLog((event) => {
-  const user = event.user;
-  const payload = {
-    notification: {
-      title: 'You have a new user \uD83D\uDE43',
-      body: `${user.deviceInfo.mobileModelName} from ${user.geoInfo.city}, ${user.geoInfo.country}`,
-    }
-  };
+exports.appinstalled = functions
+  .runWith({secrets: [devMotivatorDeviceToken]})
+  .analytics.event("first_open")
+  .onLog((event) => {
+    const user = event.user;
+    const payload = {
+      notification: {
+        title: "You have a new user \uD83D\uDE43",
+        body: `${user.deviceInfo.mobileModelName} from ${user.geoInfo.city}, ${user.geoInfo.country}`,
+      },
+    };
 
-  return getMessaging().send({token: devMotivatorDeviceToken.value(), notification: payload.notification});
-});
+    return getMessaging().send({
+      token: devMotivatorDeviceToken.value(),
+      notification: payload.notification,
+    });
+  });
 
 /**
  * Triggers when the app is removed from the user device and sends a notification to your developer device.
@@ -48,14 +54,20 @@ exports.appinstalled = functions.runWith({secrets: [devMotivatorDeviceToken]}).a
  *
  * The device model name, the city and the country of the user are sent in the notification message
  */
-exports.appremoved = functions.runWith({secrets: [devMotivatorDeviceToken]}).analytics.event('app_remove').onLog((event) => {
-  const user = event.user;
-  const payload = {
-    notification: {
-      title: 'You lost a user \uD83D\uDE1E',
-      body: `${user.deviceInfo.mobileModelName} from ${user.geoInfo.city}, ${user.geoInfo.country}`,
-    }
-  };
+exports.appremoved = functions
+  .runWith({secrets: [devMotivatorDeviceToken]})
+  .analytics.event("app_remove")
+  .onLog((event) => {
+    const user = event.user;
+    const payload = {
+      notification: {
+        title: "You lost a user \uD83D\uDE1E",
+        body: `${user.deviceInfo.mobileModelName} from ${user.geoInfo.city}, ${user.geoInfo.country}`,
+      },
+    };
 
-  return getMessaging().send({token: devMotivatorDeviceToken.value(), notification: payload.notification});
-});
+    return getMessaging().send({
+      token: devMotivatorDeviceToken.value(),
+      notification: payload.notification,
+    });
+  });
