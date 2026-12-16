@@ -22,9 +22,9 @@ To deploy and try out the sample:
 
 ## Contributing
 
-We'd love you to contribute to the project. Before doing so please read our [Contributor guide](../../CONTRIBUTING.md).
+We'd love you to contribute to the project. Before doing so please read our [Contributor guide](../../../CONTRIBUTING.md).
 
 
 ## License
 
-© Google, 2022. Licensed under an [Apache-2](../../LICENSE) license.
+© Google, 2022. Licensed under an [Apache-2](../../../LICENSE) license.
