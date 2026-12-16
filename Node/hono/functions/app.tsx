@@ -27,11 +27,9 @@ const db = getFirestore();
 const app = new Hono();
 
 // Lets browsers reuse a page for 10 seconds and Firebase Hosting's CDN serve it
-// for an hour without running the function, then show the old page for up to a
-// minute while fetching a fresh one. purgeHostingCache (purge.ts) clears the
-// CDN cache whenever a dinosaur changes.
-const pageCacheControl =
-  "public, max-age=10, s-maxage=3600, stale-while-revalidate=60";
+// for an hour without running the function. purgeHostingCache (purge.ts)
+// clears the CDN cache whenever a dinosaur changes.
+const pageCacheControl = "public, max-age=10, s-maxage=3600";
 
 // Pages set their own <title>, which Hono JSX hoists into <head>.
 app.use(
