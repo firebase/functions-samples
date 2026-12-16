@@ -18,21 +18,21 @@ on:
   pull_request:
     paths:
       - 'Node/**'
+      - '.npmrc'
       - 'package.json'
-      - 'package-lock.json'
-      - 'pnpm-workspace.yaml'
       - 'pnpm-lock.yaml'
       - 'tsconfig.template.json'
+      - '.github/workflows/test_node.yml'
   push:
     branches:
       - main
     paths:
       - 'Node/**'
+      - '.npmrc'
       - 'package.json'
-      - 'package-lock.json'
-      - 'pnpm-workspace.yaml'
       - 'pnpm-lock.yaml'
       - 'tsconfig.template.json'
+      - '.github/workflows/test_node.yml'
 
 env:
   CI: true
@@ -51,25 +51,26 @@ jobs:
     strategy:
       matrix:
         node-version:
-          # The latest Node version for 2nd gen
+          # Matches engines.node declared by 2nd gen samples.
           # https://cloud.google.com/functions/docs/runtime-support#node.js
-          - 22.x
+          - 24.x
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
+          cache: 'pnpm'
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            Node/**/pnpm-lock.yaml
 
-      - name: Cache npm
-        uses: actions/cache@d4323d4df104b026a6aa633fdb11d772146be0bf # v4.2.2
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-node-${{ matrix.node-version }}-${{ hashFiles('**/package-lock.json') }}
-
-      - run: npm install
-      - run: npm run bootstrap-2nd-gen
-      - run: npm run lint-2nd-gen
-      - run: npm run compile-2nd-gen
-      - run: npm run test-2nd-gen
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run bootstrap-2nd-gen
+      - run: pnpm run lint-2nd-gen
+      - run: pnpm run compile-2nd-gen
+      - run: pnpm run test-2nd-gen
