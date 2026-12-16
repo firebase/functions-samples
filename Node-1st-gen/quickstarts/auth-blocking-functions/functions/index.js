@@ -15,8 +15,8 @@
  */
 
 const functions = require("firebase-functions/v1");
-const { initializeApp } = require("firebase-admin/app");
-const { getFirestore } = require("firebase-admin/firestore");
+const {initializeApp} = require("firebase-admin/app");
+const {getFirestore} = require("firebase-admin/firestore");
 
 initializeApp();
 const db = getFirestore();
@@ -25,53 +25,53 @@ const db = getFirestore();
 // [START v1beforeCreateFunctionTrigger]
 // Block account creation with any non-acme email address.
 exports.validateNewUser = functions.auth
-    .user()
-    .beforeCreate((user, context) => {
+  .user()
+  .beforeCreate((user, context) => {
     // [END v1beforeCreateFunctionTrigger]
     // [START v1readEmailData]
     // Email passed from the User object.
-      const email = user.email || "";
-      // [END v1readEmailData]
+    const email = user.email || "";
+    // [END v1readEmailData]
 
-      // [START v1domainHttpsError]
-      // Only users of a specific domain can sign up.
-      if (!email.includes("acme.com")) {
-        // Throwing an HttpsError so that Auth rejects the account creation.
-        throw new functions.https.HttpsError(
-            "invalid-argument",
-            "Unauthorized email",
-        );
-      }
+    // [START v1domainHttpsError]
+    // Only users of a specific domain can sign up.
+    if (!email.includes("acme.com")) {
+      // Throwing an HttpsError so that Auth rejects the account creation.
+      throw new functions.https.HttpsError(
+        "invalid-argument",
+        "Unauthorized email",
+      );
+    }
     // [END v1domainHttpsError]
-    });
+  });
 // [END v1ValidateNewUser]
 
 // [START v1CheckForBan]
 // [START v1beforeSignInFunctionTrigger]
 // Block account sign in with any banned account.
 exports.checkForBan = functions.auth
-    .user()
-    .beforeSignIn(async (user, context) => {
+  .user()
+  .beforeSignIn(async (user, context) => {
     // [END v1beforeSignInFunctionTrigger]
     // [START v1readEmailData]
     // Email passed from the User object.
-      const email = user.email || "";
-      // [END v1readEmailData]
+    const email = user.email || "";
+    // [END v1readEmailData]
 
-      // [START v1documentGet]
-      // Obtain a document in Firestore of the banned email address.
-      const doc = await db.collection("banned").doc(email).get();
-      // [END v1documentGet]
+    // [START v1documentGet]
+    // Obtain a document in Firestore of the banned email address.
+    const doc = await db.collection("banned").doc(email).get();
+    // [END v1documentGet]
 
-      // [START v1bannedHttpsError]
-      // Checking that the document exists for the email address.
-      if (doc.exists) {
+    // [START v1bannedHttpsError]
+    // Checking that the document exists for the email address.
+    if (doc.exists) {
       // Throwing an HttpsError so that Auth rejects the account sign in.
-        throw new functions.https.HttpsError(
-            "invalid-argument",
-            "Unauthorized email",
-        );
-      }
+      throw new functions.https.HttpsError(
+        "invalid-argument",
+        "Unauthorized email",
+      );
+    }
     // [END v1bannedHttpsError]
-    });
+  });
 // [END v1CheckForBan]

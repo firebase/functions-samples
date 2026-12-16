@@ -9,6 +9,7 @@ dependencies:
   image: ^4.8.0
   path: ^1.9.1
   firebase_functions: ^0.6.0
+  google_cloud_storage: ^0.6.0
   intl: ^0.20.2
 
 dev_dependencies:

@@ -30,41 +30,38 @@ const jsonDiff = require("json-diff");
 
 requiresRole("roles/cloudconfig.viewer");
 requiresAPI(
-    "firebaseremoteconfig.googleapis.com",
-    "Needed to fetch Remote Config templates via REST",
+  "firebaseremoteconfig.googleapis.com",
+  "Needed to fetch Remote Config templates via REST",
 );
 
 // [START showconfigdiff]
 exports.showconfigdiff = onConfigUpdated(async (event) => {
   try {
     // Obtain the access token from the Admin SDK
-    const accessTokenObj = await applicationDefault()
-        .getAccessToken();
+    const accessTokenObj = await applicationDefault().getAccessToken();
     const accessToken = accessTokenObj.access_token;
 
     // Get the version number from the event object
     const remoteConfigApi = new URL(
-        `https://firebaseremoteconfig.googleapis.com/v1/projects/${process.env.GCLOUD_PROJECT}/remoteConfig`,
+      `https://firebaseremoteconfig.googleapis.com/v1/projects/${process.env.GCLOUD_PROJECT}/remoteConfig`,
     );
     const currentVersion = event.data.versionNumber;
     const prevVersion = currentVersion - 1;
     const templatePromises = [];
-    templatePromises.push(fetch(
-        remoteConfigApi,
-        {
-          method: "POST",
-          body: new URLSearchParams([["versionNumber", currentVersion + ""]]),
-          headers: {Authorization: "Bearer " + accessToken},
-        },
-    ));
-    templatePromises.push(fetch(
-        remoteConfigApi,
-        {
-          method: "POST",
-          body: new URLSearchParams([["versionNumber", prevVersion + ""]]),
-          headers: {Authorization: "Bearer " + accessToken},
-        },
-    ));
+    templatePromises.push(
+      fetch(remoteConfigApi, {
+        method: "POST",
+        body: new URLSearchParams([["versionNumber", currentVersion + ""]]),
+        headers: {Authorization: "Bearer " + accessToken},
+      }),
+    );
+    templatePromises.push(
+      fetch(remoteConfigApi, {
+        method: "POST",
+        body: new URLSearchParams([["versionNumber", prevVersion + ""]]),
+        headers: {Authorization: "Bearer " + accessToken},
+      }),
+    );
 
     // Get the templates
     const responses = await Promise.all(templatePromises);

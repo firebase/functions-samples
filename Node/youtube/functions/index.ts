@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
-import { requiresAPI } from "firebase-functions";
-import { onCall, CallableRequest } from "firebase-functions/https";
-import { defineSecret } from "firebase-functions/params";
-import { google, youtube_v3 } from "googleapis";
+import {requiresAPI} from "firebase-functions";
+import {onCall, CallableRequest} from "firebase-functions/https";
+import {defineSecret} from "firebase-functions/params";
+import {google, youtube_v3} from "googleapis";
 
 requiresAPI("youtube.googleapis.com", "Needed to query YouTube Data API v3");
 
@@ -25,50 +25,53 @@ const youtubeApiKey = defineSecret("YOUTUBE_API_KEY");
 
 const FIREBASE_YOUTUBE_CHANNEL_ID = "UCP4bf6IHJJQehibu6ai__cg";
 
-export const getChannelInfo = onCall({ secrets: [youtubeApiKey] }, async (request: CallableRequest) => {
-  const youtube = google.youtube({
-    version: "v3",
-    auth: youtubeApiKey.value(),
-  });
+export const getChannelInfo = onCall(
+  {secrets: [youtubeApiKey]},
+  async (request: CallableRequest) => {
+    const youtube = google.youtube({
+      version: "v3",
+      auth: youtubeApiKey.value(),
+    });
 
-  const channelId = request.data.channelId || FIREBASE_YOUTUBE_CHANNEL_ID;
+    const channelId = request.data.channelId || FIREBASE_YOUTUBE_CHANNEL_ID;
 
-  // Fetch channel information
-  // https://developers.google.com/youtube/v3/docs/channels/list
-  const { data: channelData } = await youtube.channels.list({
-    part: ["snippet", "statistics"],
-    id: [channelId],
-    maxResults: 1,
-  });
+    // Fetch channel information
+    // https://developers.google.com/youtube/v3/docs/channels/list
+    const {data: channelData} = await youtube.channels.list({
+      part: ["snippet", "statistics"],
+      id: [channelId],
+      maxResults: 1,
+    });
 
-  if (!channelData.items || channelData.items.length !== 1) {
-    return { error: `Channel with ID ${channelId} not found.` };
-  }
+    if (!channelData.items || channelData.items.length !== 1) {
+      return {error: `Channel with ID ${channelId} not found.`};
+    }
 
-  const channel = channelData.items[0];
+    const channel = channelData.items[0];
 
-  // Fetch the channel's latest videos
-  // https://developers.google.com/youtube/v3/docs/search/list
-  const { data: videoData } = await youtube.search.list({
-    part: ["id", "snippet"],
-    order: "date",
-    channelId,
-    maxResults: 3,
-  });
+    // Fetch the channel's latest videos
+    // https://developers.google.com/youtube/v3/docs/search/list
+    const {data: videoData} = await youtube.search.list({
+      part: ["id", "snippet"],
+      order: "date",
+      channelId,
+      maxResults: 3,
+    });
 
-  const videos = videoData.items || [];
+    const videos = videoData.items || [];
 
-  return {
-    id: channelId,
-    channelTitle: channel.snippet!.title,
-    channelDescription: channel.snippet!.description,
-    subscriberCount: channel.statistics!.subscriberCount,
-    recentVideos: videos.map((video: youtube_v3.Schema$SearchResult) => {
-      return {
-        videoTitle: video.snippet!.title,
-        videoUrl: `https://www.youtube.com/watch?v=${video.id!.videoId}`,
-        videoDescription: video.snippet!.description,
-      };
-    }),
-  };
-});
+    return {
+      id: channelId,
+      channelTitle: channel.snippet!.title,
+      channelDescription: channel.snippet!.description,
+      subscriberCount: channel.statistics!.subscriberCount,
+      recentVideos: videos.map((video: youtube_v3.Schema$SearchResult) => {
+        return {
+          videoTitle: video.snippet!.title,
+          videoUrl: `https://www.youtube.com/watch?v=${video.id!.videoId}`,
+          videoDescription: video.snippet!.description,
+        };
+      }),
+    };
+  },
+);

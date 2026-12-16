@@ -50,13 +50,13 @@ exports.getInspirationalQuote = onRequest(async (request, response) => {
   const db = getFirestore();
   const today = new Date();
   const quoteOfTheMonthRef = db
-      .collection("quotes")
-      .doc(`${today.getFullYear()}`)
-      .collection("months")
-      .doc(`${today.getMonth()}`);
+    .collection("quotes")
+    .doc(`${today.getFullYear()}`)
+    .collection("months")
+    .doc(`${today.getMonth()}`);
 
   const DEFAULT_QUOTE =
-      "You miss 100% of the shots you don't take. -Wayne Gretzky";
+    "You miss 100% of the shots you don't take. -Wayne Gretzky";
   let quote;
   try {
     const quoteOfTheMonthDocSnap = await quoteOfTheMonthRef.get();
@@ -82,8 +82,7 @@ exports.getInspirationalQuote = onRequest(async (request, response) => {
     // [START logError]
   } catch (err) {
     // Attach an error object as the second argument
-    error("Unable to read quote from Firestore, sending default instead",
-        err);
+    error("Unable to read quote from Firestore, sending default instead", err);
     // [END logError]
 
     quote = DEFAULT_QUOTE;

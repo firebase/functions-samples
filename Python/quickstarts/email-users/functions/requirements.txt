@@ -1,0 +1,2 @@
+firebase-functions~=0.7.0
+resend~=2.57

@@ -45,8 +45,8 @@ To deploy and test on prod do:
 
 ## Contributing
 
-We'd love that you contribute to the project. Before doing so please read our [Contributor guide](../CONTRIBUTING.md).
+We'd love that you contribute to the project. Before doing so please read our [Contributor guide](../../CONTRIBUTING.md).
 
 ## License
 
-© Google, 2017. Licensed under an [Apache-2](../LICENSE) license.
+© Google, 2017. Licensed under an [Apache-2](../../LICENSE) license.

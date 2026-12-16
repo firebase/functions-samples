@@ -1,6 +1,7 @@
 packages:
   - "./**"
 
+linkWorkspacePackages: false
 minimumReleaseAge: 4320
 strictDepBuilds: false
 

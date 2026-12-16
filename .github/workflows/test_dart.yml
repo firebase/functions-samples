@@ -12,18 +12,20 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-name: CI Tests
+name: Dart CI Tests
 
 on:
   pull_request:
     paths:
       - 'Dart/**'
+      - '.github/workflows/test_dart.yml'
 
   push:
     branches:
       - main
     paths:
       - 'Dart/**'
+      - '.github/workflows/test_dart.yml'
 
 env:
   CI: true
@@ -42,35 +44,55 @@ jobs:
     strategy:
       matrix:
         dart-version:
-          - "3.11.4"
+          - "3.14.4"
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Set up Dart ${{ matrix.dart-version }}
-        uses: dart-lang/setup-dart@b64355ae6ca0b5d484f0106a033dd1388965d06d # v1.6.0
+        uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
         with:
           sdk: ${{ matrix.dart-version }}
 
+      - name: Cache pub dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.pub-cache
+          key: ${{ runner.os }}-dart-${{ matrix.dart-version }}-${{ hashFiles('Dart/**/pubspec.yaml', 'Dart/**/pubspec.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-dart-${{ matrix.dart-version }}-
+
       - name: Test Dart Samples
         run: |
-          set -e
-          for dir in $(find Dart -name pubspec.yaml -exec dirname {} \;); do
+          set -euo pipefail
+          while IFS= read -r pubspec; do
+            dir="$(dirname "$pubspec")"
             echo "::group::Testing $dir"
-            cd "$dir"
+            pushd "$dir" > /dev/null
 
             # Check if this is a Flutter project
             if grep -q "sdk: flutter" pubspec.yaml; then
               echo "Skipping Flutter project as only Dart SDK is available in CI"
-              cd - > /dev/null
+              popd > /dev/null
               echo "::endgroup::"
               continue
             fi
 
             dart pub get
             dart format --set-exit-if-changed .
-            dart analyze .
-            cd - > /dev/null
+            if [ -f bin/server.dart ] && grep -q "build_runner:" pubspec.yaml; then
+              dart run build_runner build
+            fi
+            dart analyze --fatal-infos .
+            if [ -d test ]; then
+              dart test
+            fi
+            if [ -f bin/server.dart ]; then
+              dart compile exe bin/server.dart -o /tmp/dart-fn-server
+              rm -f /tmp/dart-fn-server
+            fi
+
+            popd > /dev/null
             echo "::endgroup::"
-          done
+          done < <(find Dart -name pubspec.yaml | sort)

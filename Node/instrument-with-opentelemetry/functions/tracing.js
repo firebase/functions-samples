@@ -28,7 +28,6 @@ const {
   CloudPropagator,
 } = require("@google-cloud/opentelemetry-cloud-trace-propagator");
 
-
 // Only enable OpenTelemetry if the function is actually deployed.
 // Emulators don't reflect real-world latency"
 if (!process.env.FUNCTIONS_EMULATOR) {

@@ -15,6 +15,7 @@
 // [START imports]
 // Dependencies for callable functions.
 import 'package:firebase_functions/firebase_functions.dart';
+
 // [END imports]
 
 void main() {

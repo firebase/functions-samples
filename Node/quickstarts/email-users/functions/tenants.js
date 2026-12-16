@@ -17,10 +17,10 @@
 
 // [START multitenancy]
 // [START multitenancyImports]
-const { onUserCreated, IS_NOT_TENANT } = require("firebase-functions/identity");
+const {onUserCreated, IS_NOT_TENANT} = require("firebase-functions/identity");
 // [END multitenancyImports]
-const { defineSecret } = require("firebase-functions/params");
-const { sendWelcomeEmail } = require("./utils/myEmailService");
+const {defineSecret} = require("firebase-functions/params");
+const {sendWelcomeEmail} = require("./utils/myEmailService");
 
 const emailApiKey = defineSecret("EMAIL_API_KEY");
 
@@ -37,7 +37,7 @@ exports.sendWelcomeEmailToTenant = onUserCreated(
   },
   async (event) => {
     // [END sendWelcomeEmailToTenantTrigger]
-    const { uid, email, displayName } = event.data;
+    const {email, displayName} = event.data;
     // Customize the email for this tenant
     await sendWelcomeEmail(email, displayName, event.tenantId);
   },
@@ -57,7 +57,7 @@ exports.sendWelcomeEmailNoTenant = onUserCreated(
   },
   async (event) => {
     // [END sendWelcomeEmailNoTenantTrigger]
-    const { email, displayName } = event.data;
+    const {email, displayName} = event.data;
 
     // Send a generic welcome email
     await sendWelcomeEmail(email, displayName);

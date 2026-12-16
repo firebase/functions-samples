@@ -38,7 +38,7 @@ initializeApp();
  */
 // [START v2storageGenerateThumbnailTrigger]
 exports.generateThumbnail = onObjectFinalized({cpu: 2}, async (event) => {
-// [END v2storageGenerateThumbnailTrigger]
+  // [END v2storageGenerateThumbnailTrigger]
 
   // [START v2storageEventAttributes]
   const fileBucket = event.data.bucket; // Storage bucket containing the file.
@@ -66,11 +66,13 @@ exports.generateThumbnail = onObjectFinalized({cpu: 2}, async (event) => {
   logger.log("Image downloaded!");
 
   // Generate a thumbnail using sharp.
-  const thumbnailBuffer = await sharp(imageBuffer).resize({
-    width: 200,
-    height: 200,
-    withoutEnlargement: true,
-  }).toBuffer();
+  const thumbnailBuffer = await sharp(imageBuffer)
+    .resize({
+      width: 200,
+      height: 200,
+      withoutEnlargement: true,
+    })
+    .toBuffer();
   logger.log("Thumbnail created");
 
   // Prefix 'thumb_' to file name.

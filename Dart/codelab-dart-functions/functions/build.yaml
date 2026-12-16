@@ -3,3 +3,4 @@ targets:
     sources:
       - "bin/**"
       - "lib/**"
+      - "$package$"

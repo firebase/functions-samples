@@ -17,13 +17,13 @@ from firebase_functions import firestore_fn
 
 
 # [START verifyComment]
+# ty: ignore[invalid-argument-type] — SDK types _E1 as Event, not AuthEvent.
 @firestore_fn.on_document_updated_with_auth_context(document="comments/{comment_id}")
 def verify_comment(
     event: firestore_fn.AuthEvent[firestore_fn.Change[firestore_fn.DocumentSnapshot]],
 ) -> None:
-    # Get the current and previous document values.
+    # Get the current document value.
     new_value = event.data.after
-    prev_value = event.data.before
 
     # Get the auth context from the event
     user_auth_type = event.auth_type
@@ -33,10 +33,13 @@ def verify_comment(
     if user_auth_type == "system":
         # system-generated users are automatically verified
         verified = True
-    elif user_auth_type in ("unknown", "unauthenticated"):
-        if user_auth_id is not None and user_auth_id.endswith("@example.com"):
-            # admin users from a specific domain are verified
-            verified = True
+    elif (
+        user_auth_type in ("unknown", "unauthenticated")
+        and user_auth_id is not None
+        and user_auth_id.endswith("@example.com")
+    ):
+        # admin users from a specific domain are verified
+        verified = True
 
     # add auth medadata to the document
     new_value.reference.update({"created_by": user_auth_id, "verified": verified})

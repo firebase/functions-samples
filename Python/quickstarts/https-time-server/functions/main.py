@@ -52,7 +52,7 @@ def date(req: https_fn.Request) -> https_fn.Response:
 
     # Reading date format from URL query parameter.
     # [START readQueryParam]
-    format = req.args["format"] if "format" in req.args else None
+    format = req.args.get("format")
     # [END readQueryParam]
     # Reading date format from request body query parameter
     if format is None:

@@ -13,29 +13,31 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-'use strict';
+"use strict";
 
-const functions = require('firebase-functions/v1');
-const {defineString} = require('firebase-functions/params');
-const { BigQuery } = require('@google-cloud/bigquery');
+const functions = require("firebase-functions/v1");
+const {defineString} = require("firebase-functions/params");
+const {BigQuery} = require("@google-cloud/bigquery");
 
 const bigquery = new BigQuery();
 
-const bigqueryDatasetname = defineString('BIGQUERY_DATASETNAME');
-const bigqueryTablename = defineString('BIGQUERY_TABLENAME');
+const bigqueryDatasetname = defineString("BIGQUERY_DATASETNAME");
+const bigqueryTablename = defineString("BIGQUERY_TABLENAME");
 
 /**
  * Writes all logs from the Realtime Database into bigquery.
  */
-exports.addtobigquery = functions.database.ref('/logs/{logid}').onCreate((snapshot) => {
-  // TODO: Make sure you set the `BIGQUERY_DATASETNAME` environment variable.
-  const dataset = bigquery.dataset(bigqueryDatasetname.value());
-  // TODO: Make sure you set the `BIGQUERY_TABLENAME` environment variable.
-  const table = dataset.table(bigqueryTablename.value());
+exports.addtobigquery = functions.database
+  .ref("/logs/{logid}")
+  .onCreate((snapshot) => {
+    // TODO: Make sure you set the `BIGQUERY_DATASETNAME` environment variable.
+    const dataset = bigquery.dataset(bigqueryDatasetname.value());
+    // TODO: Make sure you set the `BIGQUERY_TABLENAME` environment variable.
+    const table = dataset.table(bigqueryTablename.value());
 
-  return table.insert({
-    ID: snapshot.key,
-    MESSAGE: snapshot.val().message,
-    NUMBER: snapshot.val().number,
+    return table.insert({
+      ID: snapshot.key,
+      MESSAGE: snapshot.val().message,
+      NUMBER: snapshot.val().number,
+    });
   });
-});

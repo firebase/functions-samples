@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "promise", "import"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "no-restricted-globals": ["error", "name", "length"],
+    "no-unused-vars": ["error", { "args": "none" }],
+    "prefer-arrow-callback": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/public/**/*.js"],
+      "rules": {
+        "prefer-arrow-callback": "off"
+      }
+    },
+    {
+      "files": ["Node-1st-gen/**/public/**/*.js"],
+      "rules": {
+        "no-unused-vars": "off"
+      }
+    }
+  ],
+  "ignorePatterns": ["**/node_modules/**", "**/lib/**", "**/dist/**", "**/build/**"]
+}

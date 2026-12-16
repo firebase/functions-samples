@@ -40,7 +40,7 @@ def showconfigdiff(event: remote_config_fn.CloudEvent[remote_config_fn.ConfigUpd
 
     # Figure out the differences between templates
     remote_config_api = (
-        "https://firebaseremoteconfig.googleapis.com/v1/" f"projects/{app.project_id}/remoteConfig"
+        f"https://firebaseremoteconfig.googleapis.com/v1/projects/{app.project_id}/remoteConfig"
     )
     current_template = requests.get(
         remote_config_api,

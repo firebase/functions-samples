@@ -40,7 +40,7 @@ def addmessage(req: https_fn.Request) -> https_fn.Response:
         return https_fn.Response("No text parameter provided", status=400)
     # [START adminSdkPush]
     # Push the new message into the Realtime Database using the Firebase Admin SDK.
-    ref = db.reference("/messages").push({"original": original})  # type: ignore
+    ref = db.reference("/messages").push({"original": original})
 
     # Redirect with 303 SEE OTHER to the URL of the pushed object.
     scheme, location, path, query, fragment = (
