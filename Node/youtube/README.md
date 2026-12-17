@@ -23,7 +23,7 @@ default it will return information about the
    The sample declaratively requires the YouTube Data API v3 in `functions/index.ts` (`requiresAPI("youtube.googleapis.com", ...)`), so the Firebase CLI prompts you to enable it automatically during deployment.
    Alternatively, you can manually enable the YouTube API by visiting the [API console](http://console.cloud.google.com/marketplace/product/google/youtube.googleapis.com), selecting your Firebase project, and clicking "ENABLE".
    1. Once the API is enabled, an API key is still required: visit the
-      [credentials tab](http.console.cloud.google.com/apis/api/youtube.googleapis.com/credentials)
+      [credentials tab](https://console.cloud.google.com/apis/api/youtube.googleapis.com/credentials)
       and click "CREATE CREDENTIALS" to create a YouTube API key.
 
 ### Clone and configure the function

@@ -32,7 +32,6 @@ This quickstart sample demonstrates using **Cloud Functions** triggered by **Fir
 - [Dart](/Dart/quickstarts/callable-functions/)
 - [Node 2nd gen](/Node/quickstarts/callable-functions/)
 - [Python](/Python/quickstarts/callable-functions)
-- [Node 1st gen](/Node-1st-gen/quickstarts/callable-functions/)
 
 ### Quickstart: Stream responses with callable functions
 
