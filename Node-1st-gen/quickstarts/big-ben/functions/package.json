@@ -4,8 +4,8 @@
   "dependencies": {
     "cors": "^2.8.6",
     "express": "^5.2.1",
-    "firebase-admin": "^14.5.0",
-    "firebase-functions": "^7.4.0"
+    "firebase-admin": "^14.7.0",
+    "firebase-functions": "^7.4.1"
   },
   "scripts": {
     "serve": "firebase emulators:start --only functions",

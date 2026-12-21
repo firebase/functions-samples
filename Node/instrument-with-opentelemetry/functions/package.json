@@ -20,8 +20,8 @@
     "@opentelemetry/instrumentation-http": "^0.219.0",
     "@opentelemetry/resource-detector-gcp": "^0.54.0",
     "@opentelemetry/sdk-node": "^0.219.0",
-    "firebase-admin": "^14.5.0",
-    "firebase-functions": "^7.4.0",
+    "firebase-admin": "^14.7.0",
+    "firebase-functions": "^7.4.1",
     "opentelemetry-instrumentation-express": "^0.41.0"
   },
   "private": true

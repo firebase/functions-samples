@@ -15,11 +15,11 @@ importers:
         specifier: ^5.2.1
         version: 5.3.0
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   authorized-https-endpoint/functions:
     dependencies:
@@ -33,11 +33,11 @@ importers:
         specifier: ^5.2.1
         version: 5.3.0
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   bigquery-import/functions:
     dependencies:
@@ -45,20 +45,20 @@ importers:
         specifier: ^8.3.1
         version: 8.3.1
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   child-count/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   convert-images/functions:
     dependencies:
@@ -66,29 +66,29 @@ importers:
         specifier: ^2.2.1
         version: 2.2.1
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   coupon-on-purchase/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   delete-old-child-nodes/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   delete-unused-accounts-cron/functions:
     dependencies:
@@ -96,29 +96,29 @@ importers:
         specifier: ^2.5.0
         version: 2.5.0
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   developer-motivator/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   email-confirmation/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
       resend:
         specifier: ^4.0.0
         version: 4.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -132,20 +132,20 @@ importers:
         specifier: ^2.2.1
         version: 2.2.1
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   fcm-notifications/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   ffmpeg-convert-audio/functions:
     dependencies:
@@ -156,11 +156,11 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
       fluent-ffmpeg:
         specifier: ^2.1.3
         version: 2.1.3
@@ -183,11 +183,11 @@ importers:
         specifier: ^5.2.1
         version: 5.3.0
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
       typesense:
         specifier: ^3.1.0
         version: 3.3.0(@babel/runtime@7.29.19)
@@ -198,20 +198,20 @@ importers:
         specifier: ^5.59.0
         version: 5.67.0
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   github-to-slack/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
       secure-compare:
         specifier: ^3.0.1
         version: 3.0.1
@@ -219,11 +219,11 @@ importers:
   google-sheet-sync/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
       google-auth-library:
         specifier: ^10.9.1
         version: 10.9.1
@@ -240,29 +240,29 @@ importers:
         specifier: ^5.2.1
         version: 5.3.0
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   lastmodified-tracking/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   limit-children/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   linkedin-auth/functions:
     dependencies:
@@ -270,11 +270,11 @@ importers:
         specifier: ^1.4.7
         version: 1.4.7
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   message-translation/functions:
     dependencies:
@@ -282,20 +282,20 @@ importers:
         specifier: ^9.4.2
         version: 9.4.2
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   minimal-webhook/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   moderate-images/functions:
     dependencies:
@@ -303,11 +303,11 @@ importers:
         specifier: ^5.3.7
         version: 5.3.7
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   okta-auth/functions:
     dependencies:
@@ -327,50 +327,50 @@ importers:
         specifier: ^5.2.1
         version: 5.3.0
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
     devDependencies:
       firebase-functions-test:
         specifier: ^3.5.0
-        version: 3.5.0(firebase-admin@14.6.0)(firebase-functions@7.4.0(firebase-admin@14.6.0))(jest@30.5.2(@types/node@26.6.12))
+        version: 3.5.0(firebase-admin@14.7.0)(firebase-functions@7.4.1(firebase-admin@14.7.0))(jest@30.5.2(@types/node@26.6.12))
 
   presence-firestore/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   publish-model/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
     devDependencies:
       firebase-functions-test:
         specifier: ^3.5.0
-        version: 3.5.0(firebase-admin@14.6.0)(firebase-functions@7.4.0(firebase-admin@14.6.0))(jest@30.5.2(@types/node@26.6.12))
+        version: 3.5.0(firebase-admin@14.7.0)(firebase-functions@7.4.1(firebase-admin@14.7.0))(jest@30.5.2(@types/node@26.6.12))
 
   quickstarts/auth-blocking-functions/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
     devDependencies:
       firebase-functions-test:
         specifier: ^3.5.0
-        version: 3.5.0(firebase-admin@14.6.0)(firebase-functions@7.4.0(firebase-admin@14.6.0))(jest@30.5.2(@types/node@26.6.12))
+        version: 3.5.0(firebase-admin@14.7.0)(firebase-functions@7.4.1(firebase-admin@14.7.0))(jest@30.5.2(@types/node@26.6.12))
 
   quickstarts/big-ben/functions:
     dependencies:
@@ -381,20 +381,20 @@ importers:
         specifier: ^5.2.1
         version: 5.3.0
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   quickstarts/email-users/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
       resend:
         specifier: ^4.0.0
         version: 4.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -405,11 +405,11 @@ importers:
         specifier: ^2.8.6
         version: 2.8.6
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
       moment:
         specifier: ^2.31.0
         version: 2.31.0
@@ -417,28 +417,28 @@ importers:
   quickstarts/multicodebase-hellos/js:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
     devDependencies:
       firebase-functions-test:
         specifier: ^3.5.0
-        version: 3.5.0(firebase-admin@14.6.0)(firebase-functions@7.4.0(firebase-admin@14.6.0))(jest@30.5.2(@types/node@26.6.12))
+        version: 3.5.0(firebase-admin@14.7.0)(firebase-functions@7.4.1(firebase-admin@14.7.0))(jest@30.5.2(@types/node@26.6.12))
 
   quickstarts/multicodebase-hellos/ts:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
     devDependencies:
       firebase-functions-test:
         specifier: ^3.5.0
-        version: 3.5.0(firebase-admin@14.6.0)(firebase-functions@7.4.0(firebase-admin@14.6.0))(jest@30.5.2(@types/node@26.6.12))
+        version: 3.5.0(firebase-admin@14.7.0)(firebase-functions@7.4.1(firebase-admin@14.7.0))(jest@30.5.2(@types/node@26.6.12))
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -446,55 +446,55 @@ importers:
   quickstarts/pubsub-helloworld/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   quickstarts/runtime-options/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
     devDependencies:
       firebase-functions-test:
         specifier: ^3.5.0
-        version: 3.5.0(firebase-admin@14.6.0)(firebase-functions@7.4.0(firebase-admin@14.6.0))(jest@30.5.2(@types/node@26.6.12))
+        version: 3.5.0(firebase-admin@14.7.0)(firebase-functions@7.4.1(firebase-admin@14.7.0))(jest@30.5.2(@types/node@26.6.12))
 
   quickstarts/taskqueues-backup-images/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   quickstarts/testlab-matrix-completed/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
     devDependencies:
       firebase-functions-test:
         specifier: ^3.5.0
-        version: 3.5.0(firebase-admin@14.6.0)(firebase-functions@7.4.0(firebase-admin@14.6.0))(jest@30.5.2(@types/node@26.6.12))
+        version: 3.5.0(firebase-admin@14.7.0)(firebase-functions@7.4.1(firebase-admin@14.7.0))(jest@30.5.2(@types/node@26.6.12))
 
   quickstarts/thumbnails/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
       sharp:
         specifier: ^0.35.5
         version: 0.35.6
@@ -502,24 +502,24 @@ importers:
   quickstarts/uppercase-firestore/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   quickstarts/uppercase-rtdb/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
     devDependencies:
       firebase-functions-test:
         specifier: 3.5.0
-        version: 3.5.0(firebase-admin@14.6.0)(firebase-functions@7.4.0(firebase-admin@14.6.0))(jest@30.5.2(@types/node@26.6.12))
+        version: 3.5.0(firebase-admin@14.7.0)(firebase-functions@7.4.1(firebase-admin@14.7.0))(jest@30.5.2(@types/node@26.6.12))
       jest:
         specifier: ^30.5.2
         version: 30.5.2(@types/node@26.6.12)
@@ -527,11 +527,11 @@ importers:
   remote-config-diff/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
       json-diff:
         specifier: ^1.0.6
         version: 1.0.6
@@ -542,11 +542,11 @@ importers:
         specifier: ^1.4.7
         version: 1.4.7
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
       spotify-web-api-node:
         specifier: ^5.0.2
         version: 5.0.2
@@ -557,11 +557,11 @@ importers:
         specifier: ^11.4.0
         version: 11.4.0
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
       stripe:
         specifier: ^22.6.2
         version: 22.6.2(@types/node@26.6.12)
@@ -569,11 +569,11 @@ importers:
   survey-app-update/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
       resend:
         specifier: ^4.0.0
         version: 4.8.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -593,11 +593,11 @@ importers:
         specifier: ^9.0.1
         version: 9.0.6
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
       handlebars:
         specifier: ^4.7.9
         version: 4.7.10
@@ -605,15 +605,15 @@ importers:
   testlab-to-slack/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
     devDependencies:
       firebase-functions-test:
         specifier: ^3.5.0
-        version: 3.5.0(firebase-admin@14.6.0)(firebase-functions@7.4.0(firebase-admin@14.6.0))(jest@30.5.2(@types/node@26.6.12))
+        version: 3.5.0(firebase-admin@14.7.0)(firebase-functions@7.4.1(firebase-admin@14.7.0))(jest@30.5.2(@types/node@26.6.12))
 
   text-moderation/functions:
     dependencies:
@@ -621,20 +621,20 @@ importers:
         specifier: ^4.1.5
         version: 4.1.5
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   url-shortener/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   username-password-auth/functions:
     dependencies:
@@ -642,11 +642,11 @@ importers:
         specifier: ^2.8.6
         version: 2.8.6
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
 
   vision-annotate-images/functions:
     dependencies:
@@ -654,15 +654,15 @@ importers:
         specifier: ^5.3.7
         version: 5.3.7
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
     devDependencies:
       firebase-functions-test:
         specifier: ^3.5.0
-        version: 3.5.0(firebase-admin@14.6.0)(firebase-functions@7.4.0(firebase-admin@14.6.0))(jest@30.5.2(@types/node@26.6.12))
+        version: 3.5.0(firebase-admin@14.7.0)(firebase-functions@7.4.1(firebase-admin@14.7.0))(jest@30.5.2(@types/node@26.6.12))
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -670,18 +670,18 @@ importers:
   youtube/functions:
     dependencies:
       firebase-admin:
-        specifier: ^14.5.0
-        version: 14.6.0
+        specifier: ^14.7.0
+        version: 14.7.0
       firebase-functions:
-        specifier: ^7.4.0
-        version: 7.4.0(firebase-admin@14.6.0)
+        specifier: ^7.4.1
+        version: 7.4.1(firebase-admin@14.7.0)
       googleapis:
         specifier: ^173.0.0
         version: 173.0.0
     devDependencies:
       firebase-functions-test:
         specifier: ^3.5.0
-        version: 3.5.0(firebase-admin@14.6.0)(firebase-functions@7.4.0(firebase-admin@14.6.0))(jest@30.5.2(@types/node@26.6.12))
+        version: 3.5.0(firebase-admin@14.7.0)(firebase-functions@7.4.1(firebase-admin@14.7.0))(jest@30.5.2(@types/node@26.6.12))
 
 packages:
 
@@ -949,8 +949,8 @@ packages:
     resolution: {integrity: sha512-M9+ay4ux2loCZdhZtzTiQZCuP3TSfJRQ4jBKRUj5iPZyJj7Rxch/9PL2DijRV8142Ma8fpdo7tu0Bh1IGtDi5w==}
     engines: {node: '>=24.12.0'}
 
-  '@firebase/database-compat@2.1.9':
-    resolution: {integrity: sha512-BMLyRFVS0lqMEQm4fvH5sPzD7QvmrRfp/QoK0+V6mw75HG5JXA4PMpTmeOn0V2TKFiv1nVNU5IO6MJPU86Ph+A==}
+  '@firebase/database-compat@2.1.10':
+    resolution: {integrity: sha512-476n1EijdCWGWeOCL6ST8zc/QWStrvdQfe22/0Gj4wp0yZuF+V145H312GSKis70DmrYfX81palekBxRGRTNpQ==}
     engines: {node: '>=24.12.0'}
     peerDependencies:
       '@firebase/app': 0.x
@@ -964,8 +964,8 @@ packages:
   '@firebase/database-types@1.0.23':
     resolution: {integrity: sha512-+nSXjrjM7nGvixjfv6nlXDd2El0UC1HVb86TO3rOzVGk/BV/qyfsrBKLZlMfa0q/W1/RIGK0VDStcf/jZ7XpRg==}
 
-  '@firebase/database@1.1.7':
-    resolution: {integrity: sha512-5NDqCxRUxh39hsL90+vqI3vJJWQtV/jrkoulaKybvuh9Hc91RMMUyZ1EWaHH6oSGOSoXTj4BK3AzbiRevheTeA==}
+  '@firebase/database@1.1.8':
+    resolution: {integrity: sha512-6MEWk+UNPiF0yVdC4dIfX3Hrr3zc6KXUBzAFED6sZMPD6NsmJfs/+fishQoJ6Uc6CGqVSgrl2rm/kVfx12jthg==}
     engines: {node: '>=24.12.0'}
 
   '@firebase/logger@0.5.2':
@@ -1537,8 +1537,8 @@ packages:
   '@types/express-serve-static-core@4.19.9':
     resolution: {integrity: sha512-QP2ESEe/ImWY0HDwNAnK9PvEffUyhLTnWkk7KXzHfyeWAnlrDe1fN77bXl6ia8KT3wPlmA7t9/VPRpnf4Ex9sg==}
 
-  '@types/express-serve-static-core@5.1.4':
-    resolution: {integrity: sha512-T/lMumr9/Yx2lI/3BC+YlMB3MZe8wo61wqsANks61vsrvscX+knG8CFp1XLWEHOqGVyPEBCsMqu81u/sO2iJZA==}
+  '@types/express-serve-static-core@5.1.5':
+    resolution: {integrity: sha512-vsgs5l0MlHl43fH/q0GQ4lBU0NigaeQG2ojxaxA4moG/bIUIR4MytMMUCZ+zopYF0DFJFLP1ZaIriUbym0674A==}
 
   '@types/express@4.17.25':
     resolution: {integrity: sha512-dVd04UKsfpINUnK0yBoYHDF3xu7xVH4BuDotC/xGuycx4CgbP48X/KF/586bcObxT0HENHXEU8Nqtu6NR+eKhw==}
@@ -2310,8 +2310,8 @@ packages:
     resolution: {integrity: sha512-PpOwAdQ/YlXQ2vj8a3h8IipDuYRi3wceVQQGYWxNINccq40Anw7BlsEXCMbt1Zt+OLA6Fq9suIpIWD0OsnISlw==}
     engines: {node: '>=8'}
 
-  firebase-admin@14.6.0:
-    resolution: {integrity: sha512-ebV0K7ElEqfFzFylxLKOmWSW+a6uf/pw2nFApMn0rBt3UepC2sQ+HK+WDkkHk78kW8p2gdTa8DtEWSNgHMGebQ==}
+  firebase-admin@14.7.0:
+    resolution: {integrity: sha512-DRBwkLPCNl+mTzRH+GDnifFbFCC55qK/zI3du+ysjRjxahGPFTokHUcsCk47yxwBct4H85WdF9DaNQMqYn75LQ==}
     engines: {node: '>=22'}
 
   firebase-functions-test@3.5.0:
@@ -2322,8 +2322,8 @@ packages:
       firebase-functions: '>=4.9.0'
       jest: '>=28.0.0'
 
-  firebase-functions@7.4.0:
-    resolution: {integrity: sha512-jR+c16q1E07dPVqU/sdbIEVEQJYSxjY6BFI+QR5/AvrnII8C6UkJv6fR8LJ+GKmcGUBe7SjO/MnEWLAeOiHWMw==}
+  firebase-functions@7.4.1:
+    resolution: {integrity: sha512-WHe78ZxPHBxxGZ2X9Q8F2G9BVGtnfiGPXe5uas3XQBWpcRp7hGS0KceGYnoXn0Um2aqX1PLXOIy/XWOMlCyG0g==}
     engines: {node: '>=18.0.0'}
     hasBin: true
     peerDependencies:
@@ -2479,8 +2479,8 @@ packages:
     resolution: {integrity: sha512-i1ydyHrqcIxXkWh/uBmVkzCvIuq5yiK2ATndIe5XxKholrG/MTYP9xGYka4sQhrbIAgGjL2B6NOE7rFaiF3fXw==}
     engines: {node: '>=18'}
 
-  google-auth-library@11.4.0:
-    resolution: {integrity: sha512-srwp45k3yG3hyZhE/RphOhRyFO5bEW7uSKtDfJ8qBL76bgP7gRO16rFbXAF1yzltPPaPLzSG+irOCrtnMONiQg==}
+  google-auth-library@11.4.1:
+    resolution: {integrity: sha512-PendZ+c9zzT1LeDURlleb9yzRsuPQbettzSNd5xZlsNPPOG774NVQhWBwa3gMBmUk0w9L9SHGVYqgj2Ed/lB+g==}
     engines: {node: '>=22'}
 
   google-auth-library@9.15.1:
@@ -2495,8 +2495,8 @@ packages:
     resolution: {integrity: sha512-M4vpZcXQIC1gqIVGQ7eaU3jXQA6zecStyTXu514TYfThlgSurYJOxHZo9fzU6hAgwPWvuEynAVHWyaIk80VeEA==}
     engines: {node: '>=18'}
 
-  google-gax@6.18.0:
-    resolution: {integrity: sha512-gv5OTOQ0RDINe2RaXLzYjssxi8C7HmrP+lDOZUFYEr9bXtz5NKF/HprcvjgYQRxxj9C9BA6Gk41eryZQHlcVig==}
+  google-gax@6.18.1:
+    resolution: {integrity: sha512-lERnZaz76OyOK+B6BEvTyqqUJUKtR1i4ktKalY9QCfRbW1TmrT/SbbxNHMbzjLTRA3vGbzBeEGGb8PGD/FtXxg==}
     engines: {node: '>=22'}
 
   google-logging-utils@0.0.2:
@@ -4106,10 +4106,10 @@ snapshots:
       '@firebase/util': 1.15.4
       tslib: 2.9.1
 
-  '@firebase/database-compat@2.1.9':
+  '@firebase/database-compat@2.1.10':
     dependencies:
       '@firebase/component': 0.7.6
-      '@firebase/database': 1.1.7
+      '@firebase/database': 1.1.8
       '@firebase/database-types': 1.0.23
       '@firebase/logger': 0.5.2
       '@firebase/util': 1.15.4
@@ -4120,7 +4120,7 @@ snapshots:
       '@firebase/app-types': 0.9.6
       '@firebase/util': 1.15.4
 
-  '@firebase/database@1.1.7':
+  '@firebase/database@1.1.8':
     dependencies:
       '@firebase/app-check-interop-types': 0.3.6
       '@firebase/auth-interop-types': 0.2.6
@@ -4169,7 +4169,7 @@ snapshots:
 
   '@google-cloud/firestore-api@0.7.1':
     dependencies:
-      google-gax: 6.18.0
+      google-gax: 6.18.1
       long: 5.3.2
     transitivePeerDependencies:
       - supports-color
@@ -4181,7 +4181,7 @@ snapshots:
       '@opentelemetry/api': 1.10.0
       fast-deep-equal: 3.1.3
       functional-red-black-tree: 1.0.1
-      google-gax: 6.18.0
+      google-gax: 6.18.1
       protobufjs: 7.6.6
     transitivePeerDependencies:
       - supports-color
@@ -4282,7 +4282,7 @@ snapshots:
       duplexify: 4.1.3
       fast-xml-parser: 5.12.1
       gaxios: 7.3.1
-      google-auth-library: 11.4.0
+      google-auth-library: 11.4.1
       html-entities: 2.6.0
       mime: 3.0.0
       p-limit: 3.1.0
@@ -4836,7 +4836,7 @@ snapshots:
       '@types/range-parser': 1.2.7
       '@types/send': 1.2.1
 
-  '@types/express-serve-static-core@5.1.4':
+  '@types/express-serve-static-core@5.1.5':
     dependencies:
       '@types/node': 26.6.12
       '@types/qs': 6.15.1
@@ -4853,7 +4853,7 @@ snapshots:
   '@types/express@5.0.6':
     dependencies:
       '@types/body-parser': 2.2.0
-      '@types/express-serve-static-core': 5.1.4
+      '@types/express-serve-static-core': 5.1.5
       '@types/serve-static': 2.2.0
 
   '@types/http-errors@2.0.5': {}
@@ -5654,13 +5654,13 @@ snapshots:
       locate-path: 5.0.0
       path-exists: 4.0.0
 
-  firebase-admin@14.6.0:
+  firebase-admin@14.7.0:
     dependencies:
       '@fastify/busboy': 3.2.7
-      '@firebase/database-compat': 2.1.9
+      '@firebase/database-compat': 2.1.10
       '@firebase/database-types': 1.0.23
       fast-deep-equal: 3.1.3
-      google-auth-library: 11.4.0
+      google-auth-library: 11.4.1
       jsonwebtoken: 9.0.3
       jwks-rsa: 4.1.0
     optionalDependencies:
@@ -5671,22 +5671,22 @@ snapshots:
       - '@firebase/app-compat'
       - supports-color
 
-  firebase-functions-test@3.5.0(firebase-admin@14.6.0)(firebase-functions@7.4.0(firebase-admin@14.6.0))(jest@30.5.2(@types/node@26.6.12)):
+  firebase-functions-test@3.5.0(firebase-admin@14.7.0)(firebase-functions@7.4.1(firebase-admin@14.7.0))(jest@30.5.2(@types/node@26.6.12)):
     dependencies:
       '@types/lodash': 4.17.28
-      firebase-admin: 14.6.0
-      firebase-functions: 7.4.0(firebase-admin@14.6.0)
+      firebase-admin: 14.7.0
+      firebase-functions: 7.4.1(firebase-admin@14.7.0)
       jest: 30.5.2(@types/node@26.6.12)
       lodash: 4.18.1
       ts-deepmerge: 2.0.7
 
-  firebase-functions@7.4.0(firebase-admin@14.6.0):
+  firebase-functions@7.4.1(firebase-admin@14.7.0):
     dependencies:
       '@types/cors': 2.8.19
       '@types/express': 5.0.6
       cors: 2.8.6
       express: 5.3.0
-      firebase-admin: 14.6.0
+      firebase-admin: 14.7.0
       protobufjs: 7.6.6
     transitivePeerDependencies:
       - supports-color
@@ -5888,7 +5888,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  google-auth-library@11.4.0:
+  google-auth-library@11.4.1:
     dependencies:
       base64-js: 1.5.1
       ecdsa-sig-formatter: 1.0.11
@@ -5945,13 +5945,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  google-gax@6.18.0:
+  google-gax@6.18.1:
     dependencies:
       '@grpc/grpc-js': 1.14.7
       '@grpc/proto-loader': 0.8.1
       '@opentelemetry/api': 1.10.0
       duplexify: 4.1.3
-      google-auth-library: 11.4.0
+      google-auth-library: 11.4.1
       google-logging-utils: 2.4.0
       node-fetch: 3.3.2
       object-hash: 3.0.0
