@@ -14,7 +14,7 @@
   "main": "index.js",
   "type": "module",
   "dependencies": {
-    "firebase-functions": "^7.4.0",
+    "firebase-functions": "^7.4.1",
     "formdata-polyfill": "^4.0.10"
   },
   "private": true
