@@ -27,7 +27,7 @@ To deploy and test the sample:
 
  1. Create a Firebase project on the [Firebase Console](https://console.firebase.google.com) and visit the **Storage** tab.
  1. Clone this repo: `git clone https://github.com/firebase/functions-samples`.
- 1. Open this sample's directory: `cd functions-samples/google-sheet-sync`
+ 1. Open this sample's directory: `cd functions-samples/Node-1st-gen/google-sheet-sync`
  1. Setup your project by running `firebase use --add` and select the project you had created.
  1. Install dependencies in the functions directory: `cd functions; npm install; cd -`
  1. Using the Google APIs Console [create an OAuth Client ID](https://console.cloud.google.com/apis/credentials/oauthclient?project=_) Click this link, select your project and then choose **Web Application**. In **Authorized redirect URIs**, you’ll need to enter `https://{YOUR-PROJECT-ID}.firebaseapp.com/oauthcallback`.

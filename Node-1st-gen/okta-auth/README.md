@@ -61,7 +61,7 @@ and install the Firebase CLI tool:
 1.  Make sure the Firebase CLI tool is set to use your Firebase project:
 
     ```
-    $ cd functions-samples/okta-auth
+    $ cd functions-samples/Node-1st-gen/okta-auth
     okta-auth$ firebase login
     okta-auth$ firebase use <YOUR_FIREBASE_PROJECT_ID>
     ```
@@ -93,7 +93,7 @@ and install the Firebase CLI tool:
 2.  Make sure the Firebase CLI tool is set to use your Firebase project:
 
     ```
-    $ cd functions-samples/okta-auth
+    $ cd functions-samples/Node-1st-gen/okta-auth
     okta-auth$ firebase login
     okta-auth$ firebase use <YOUR_FIREBASE_PROJECT_ID>
     ```
