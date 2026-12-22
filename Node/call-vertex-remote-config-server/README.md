@@ -66,11 +66,12 @@ Get Started
 
     `cd client && npm run dev`
 
-    TIP: If you're using the emulator, you can deploy both the function and hosting
-         to the emulator. From the `client` directory, run `npm run build`.
-         Then, from the parent directory, run `firebase server --only functions,hosting`.
-         Open http://localhost:5000 to access and test the web client's connection
-         to the `callVertexWithRC` function.
+    TIP: To serve the built web client and the function together, run
+         `npm run build` from the `client` directory. Reuse the emulators if both
+         Functions and Hosting are running. If one is running on its own, stop it.
+         If neither is running, run `firebase emulators:start --only functions,hosting`
+         from the sample root. Open the Hosting URL that the CLI prints to
+         test the web client's connection to `callVertexWithRC`.
     
  0. Open the [client app in a browser](http://localhost:5173) and enter a
     prompt. To access the Vertex AI Gemini API, make sure that you have
