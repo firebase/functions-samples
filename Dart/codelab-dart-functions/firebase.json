@@ -4,7 +4,7 @@
       "source": "functions",
       "codebase": "dart-codelab-dart-functions",
       "ignore": [
-        "node_modules",
+        ".dart_tool",
         ".git",
         "firebase-debug.log",
         "firebase-debug.*.log",

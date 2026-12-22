@@ -3,15 +3,15 @@ description: Image resizer example for Firebase Functions for Dart
 publish_to: none
 
 environment:
-  sdk: ^3.11.0
+  sdk: ^3.13.3
 
 dependencies:
   image: ^4.8.0
   path: ^1.9.1
-  firebase_functions: ^0.6.0
+  firebase_functions: ^0.9.1
   google_cloud_storage: ^0.6.0
   intl: ^0.20.2
 
 dev_dependencies:
-  build_runner: ^2.10.5
+  build_runner: ^2.15.0
   lints: ^6.0.0

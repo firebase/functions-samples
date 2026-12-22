@@ -22,7 +22,7 @@
     "firebase-functions": "^7.4.0"
   },
   "devDependencies": {
-    "firebase-functions-test": "^3.5.0"
+    "firebase-functions-test": "^4.0.0"
   },
   "private": true
 }

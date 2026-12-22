@@ -45,7 +45,7 @@ and install the Firebase CLI tool:
        like an email address). If you plan to try the demo in the emulator,
        also generate and download a service account key file.
 
-3.  If you don't already have a Node.js 10 (or newer) environment,
+3.  If you don't already have a Node.js 22 (or newer) environment,
     [install Node.js](https://nodejs.org/).
 
 4.  If you haven't already installed the Firebase CLI tool, do it now:
@@ -101,7 +101,7 @@ and install the Firebase CLI tool:
 3.  Optional: If you have configuration files from local testing, delete them:
 
     ```
-    okta-auth$ rm public/okta-config.js ; rm functions/.env ; rm .runtimeconfig.json
+    okta-auth$ rm public/okta-config.js ; rm functions/.env
     ```
 
 4.  Run `setup.js -d` from the Firebase project directory. The `-d` flag
@@ -112,9 +112,8 @@ and install the Firebase CLI tool:
     ```
 
     The script will prompt you for some of your Okta and Firebase configuration
-    values, create configurations files from them, and set some Cloud Funcions
-    environment settings. The script won't overwrite existing files or Cloud
-    Functions environment settings.
+    values and create configuration files from them (`public/okta-config.js` and
+    `functions/.env`). The script won't overwrite existing files.
 
 5.  Deploy the project:
 

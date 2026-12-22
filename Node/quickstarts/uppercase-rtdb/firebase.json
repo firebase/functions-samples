@@ -2,7 +2,9 @@
   "functions": {
     "codebase": "uppercase-rtdb"
   },
-  "rulesFile": "database.rules.json",
+  "database": {
+    "rules": "database.rules.json"
+  },
   "emulators": {
     "functions": {
       "port": 5001

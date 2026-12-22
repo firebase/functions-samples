@@ -35,9 +35,9 @@ void main() {
       // [START addHttpsError]
       // Checking that attributes are present and are numbers.
       if (firstNumber is! num || secondNumber is! num) {
-        // Throwing an HttpsError so that the client gets the error details.
-        throw InvalidArgumentError(
-          'The function must be called with two arguments "firstNumber" and "secondNumber" which must both be numbers.',
+        // Throwing an HttpResponseException so that the client gets the error details.
+        throw HttpResponseException.badRequest(
+          message: 'The function must be called with two arguments "firstNumber" and "secondNumber" which must both be numbers.',
         );
       }
       // [END addHttpsError]

@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@types/node": "^25.9.9",
-    "firebase-functions-test": "^3.5.0"
+    "firebase-functions-test": "^4.0.0"
   },
   "private": true
 }
