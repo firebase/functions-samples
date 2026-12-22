@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:google_cloud_storage/google_cloud_storage.dart'
     show ObjectMetadata, NotFoundException;
 import 'package:firebase_functions/firebase_functions.dart';
+import 'package:firebase_functions/logger.dart' as logger;
 import 'package:image/image.dart';
 
 final defaultWidth = defineInt(
@@ -28,8 +29,8 @@ void main() {
       final queryParams = request.url.queryParameters;
       final imageFileName = queryParams['image'];
       if (imageFileName == null) {
-        throw InvalidArgumentError(
-          'No image provided. Include the image file name as a query param.',
+        throw HttpResponseException.badRequest(
+          message: 'No image provided. Include the image file name as a query param.',
         );
       }
       var width = int.tryParse(queryParams['width'] ?? "");
@@ -67,16 +68,16 @@ void main() {
           imageFileName,
         );
       } on NotFoundException {
-        throw InvalidArgumentError(
-          'Image $imageFileName does not exist in bucket $bucketName.',
+        throw HttpResponseException.badRequest(
+          message: 'Image $imageFileName does not exist in bucket $bucketName.',
         );
       }
 
       // Decode image
       final originalImage = decodeImage(Uint8List.fromList(originalBytes));
       if (originalImage == null) {
-        throw InvalidArgumentError(
-          'Failed to decode image. Are you sure it was an image file?',
+        throw HttpResponseException.badRequest(
+          message: 'Failed to decode image. Are you sure it was an image file?',
         );
       }
 
@@ -90,7 +91,9 @@ void main() {
         );
         final resizedBytes = encodeNamedImage(imageFileName, resizedImage);
         if (resizedBytes == null) {
-          throw InternalError('Failed to encode resized image.');
+          throw HttpResponseException.internalServerError(
+            message: 'Failed to encode resized image.',
+          );
         }
         encodedBytes = resizedBytes;
       } else {

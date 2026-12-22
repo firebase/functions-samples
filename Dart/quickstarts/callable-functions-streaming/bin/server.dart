@@ -54,7 +54,9 @@ void main() {
       final locations = data?['locations'] as List<dynamic>?;
 
       if (locations == null || locations.isEmpty) {
-        throw InvalidArgumentError('Missing locations to forecast');
+        throw HttpResponseException.badRequest(
+          message: 'Missing locations to forecast',
+        );
       }
 
       // fetch forecast data for all requested locations
@@ -79,7 +81,9 @@ void main() {
           return result;
         }
 
-        throw InvalidArgumentError('Invalid location format');
+        throw HttpResponseException.badRequest(
+          message: 'Invalid location format',
+        );
       });
 
       // Return the full set of data to all clients

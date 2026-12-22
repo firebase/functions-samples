@@ -21,7 +21,7 @@
   "devDependencies": {
     "@jest/globals": "^30.5.2",
     "@types/jest": "^30.0.0",
-    "firebase-functions-test": "^3.5.0",
+    "firebase-functions-test": "^4.0.0",
     "jest": "^30.5.2",
     "ts-jest": "^29.4.14",
     "typescript": "^6.0.3"

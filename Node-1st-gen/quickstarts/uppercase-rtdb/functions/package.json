@@ -6,7 +6,7 @@
     "firebase-functions": "^7.4.0"
   },
   "devDependencies": {
-    "firebase-functions-test": "3.5.0",
+    "firebase-functions-test": "^4.0.0",
     "jest": "^30.5.2"
   },
   "scripts": {

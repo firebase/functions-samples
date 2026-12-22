@@ -1,6 +1,13 @@
 {
   "functions": {
     "source": ".",
-    "codebase": "dart-quickstarts-callable-functions"
+    "codebase": "dart-quickstarts-callable-functions",
+    "ignore": [
+      ".dart_tool",
+      ".git",
+      "firebase-debug.log",
+      "firebase-debug.*.log",
+      "*.local"
+    ]
   }
 }

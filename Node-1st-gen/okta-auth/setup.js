@@ -20,7 +20,6 @@
  * emulator or deploy it to Cloud Functions and Hosting. Its use is optional;
  * see the README for manual setup hints.
  */
-const {execSync} = require("child_process");
 const fs = require("fs");
 const process = require("process");
 const readline = require("readline");
@@ -135,65 +134,24 @@ if (OKTA_ORG_URL === ''
     fs.writeFileSync(`${PROJECT_DIR}/${oktaConfigJs}`, contents);
   }
 
-  if (DEPLOYING) {
-    try {
-      const envCfgJson = execSync("firebase functions:config:get");
-      const envCfg = JSON.parse(envCfgJson);
-      if (
-        !envCfg.okta_auth ||
-        !envCfg.okta_auth.org_url ||
-        !envCfg.okta_auth.cors_origin
-      ) {
-        console.log(
-          "Cloud Functions environment not configured. " + "Configuring...",
-        );
-        oktaOrgUrl = oktaOrgUrl || (await ask(OKTA_URL_PROMPT));
-        corsOrigin = corsOrigin || (await ask(CORS_ORIGIN));
-        execSync(`firebase functions:config:set\
-                            okta_auth.org_url=${oktaOrgUrl}\
-                            okta_auth.cors_origin=${corsOrigin}`);
-      } else {
-        console.log(
-          "Cloud Functions environment configuration found. " +
-            "Skipping setup.",
-        );
-      }
-    } catch {
-      console.error(
-        "Couldn't set up the Cloud Functions environment. " +
-          "Try again or set okta_auth.org_url and " +
-          "okta_auth.cors_origin manually with 'firebase " +
-          "functions:config:set'",
-      );
-    }
-
-    rl.close();
-    return;
-  }
-
-  // Skip the rest if we're deploying for real.
-
-  const runtimeconfigJson = ".runtimeconfig.json";
-  try {
-    fs.accessSync(`${PROJECT_DIR}/${runtimeconfigJson}`);
-    console.log(`Found ${runtimeconfigJson}. Skipping setup.`);
-  } catch {
-    console.log(`Can't find ${runtimeconfigJson}. Configuring...\n`);
-    oktaOrgUrl = oktaOrgUrl || (await ask(OKTA_URL_PROMPT));
-    const contents = `{"okta_auth": {"org_url": "${oktaOrgUrl}"}}`;
-    fs.writeFileSync(`${PROJECT_DIR}/${runtimeconfigJson}`, contents);
-  }
-
   const dotEnv = "functions/.env";
   try {
     fs.accessSync(`${PROJECT_DIR}/${dotEnv}`);
     console.log(`Found ${dotEnv}. Skipping setup.`);
   } catch {
     console.log(`Can't find ${dotEnv}. Configuring...\n`);
-    serviceAccountFile =
-      serviceAccountFile || (await ask(SERVICE_ACCOUNT_PATH_PROMPT));
-    const contents = `GOOGLE_APPLICATION_CREDENTIALS="${serviceAccountFile}"\n`;
-    fs.writeFileSync(`${PROJECT_DIR}/${dotEnv}`, contents);
+    oktaOrgUrl = oktaOrgUrl || (await ask(OKTA_URL_PROMPT));
+    corsOrigin = corsOrigin || (await ask(CORS_ORIGIN));
+    const lines = [
+      `OKTA_ORG_URL="${oktaOrgUrl}"`,
+      `CORS_ORIGIN="${corsOrigin}"`,
+    ];
+    if (!DEPLOYING) {
+      serviceAccountFile =
+        serviceAccountFile || (await ask(SERVICE_ACCOUNT_PATH_PROMPT));
+      lines.push(`GOOGLE_APPLICATION_CREDENTIALS="${serviceAccountFile}"`);
+    }
+    fs.writeFileSync(`${PROJECT_DIR}/${dotEnv}`, `${lines.join("\n")}\n`);
   }
 
   rl.close();

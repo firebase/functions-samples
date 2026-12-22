@@ -83,14 +83,16 @@ jobs:
             dart format --set-exit-if-changed .
             if [ -f bin/server.dart ] && grep -q "build_runner:" pubspec.yaml; then
               dart run build_runner build
+              grep -q "build/cli/linux_x64/bundle/bin/server" functions.yaml
             fi
             dart analyze --fatal-infos .
             if [ -d test ]; then
               dart test
             fi
             if [ -f bin/server.dart ]; then
-              dart compile exe bin/server.dart -o /tmp/dart-fn-server
-              rm -f /tmp/dart-fn-server
+              dart build cli --target bin/server.dart --target-os linux --target-arch x64
+              test -f build/cli/linux_x64/bundle/bin/server
+              rm -rf build
             fi
 
             popd > /dev/null
